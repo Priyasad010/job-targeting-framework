@@ -66,6 +66,10 @@ const projects: Seeded<Prisma.ProjectCreateInput>[] = [
     repoUrl: "https://github.com/Priyasad010/Smart-Class-Management-System",
     liveUrl: null,
     metrics: { teamSize: 4, featureModules: 13, scrumSprints: 4 },
+    diagramUrls: [
+      "/diagrams/smart-class-architecture.svg",
+      "/diagrams/smart-class-attendance.svg",
+    ],
   },
   {
     id: "project-rideprofit",
@@ -96,6 +100,7 @@ const projects: Seeded<Prisma.ProjectCreateInput>[] = [
     repoUrl: null,
     liveUrl: null,
     metrics: { unitTests: 169, languages: 3 },
+    diagramUrls: ["/diagrams/rideprofit-architecture.svg"],
   },
   {
     id: "project-osuthuru",
@@ -127,6 +132,7 @@ const projects: Seeded<Prisma.ProjectCreateInput>[] = [
     repoUrl: null, // The repository is private.
     liveUrl: "https://osuthuru.alwaysdata.net",
     metrics: { paymentMethods: 4, languages: 2 },
+    diagramUrls: ["/diagrams/osuthuru-architecture.svg"],
   },
 ];
 

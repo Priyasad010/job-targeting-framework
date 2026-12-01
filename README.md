@@ -19,8 +19,29 @@ npm run db:seed        # load prisma/seed.ts
 npm run dev            # http://localhost:3000, health check at /api/health
 ```
 
-Replace the placeholder records in `prisma/seed.ts` with your real data, then run
-`npm run db:seed` again.
+Portfolio content lives in `prisma/seed.ts`. Edit it, then run `npm run db:seed` again.
+
+## Pages
+
+| Route              | Shows                                           |
+| ------------------ | ----------------------------------------------- |
+| `/`                | Profile, projects, experience and certificates  |
+| `/skills`          | Each technology with the projects that prove it |
+| `/projects/[slug]` | Project details and architecture diagrams       |
+
+Add `?role=devops`, `?role=backend` or `?role=full-stack` to move matching work to the
+top.
+
+## Testing
+
+```bash
+npm test                          # unit tests
+npx playwright install chromium   # once
+npm run build && npm run test:e2e # browser tests, needs the seeded database
+```
+
+The browser tests expect the records in `prisma/seed.ts`. Update them when the data
+changes.
 
 ## Scripts
 

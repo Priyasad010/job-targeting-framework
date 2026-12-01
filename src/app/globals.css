@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
+/*
+ * The page reads like a set of records. One idea carries it: work that matches the
+ * selected role is marked with a highlighter, the way you would mark up evidence.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #f7f9f9;
+  --surface: #ffffff;
+  --ink: #14232b;
+  --muted: #4f656e;
+  --rule: #d3dee0;
+  --link: #0b6e69;
+  --mark: #d6ee5a;
+  --mark-ink: #14232b;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #0c161b;
+    --surface: #101c22;
+    --ink: #e6eef0;
+    --muted: #9db3ba;
+    --rule: #26393f;
+    --link: #6fd0c6;
+    --mark: #c4dd48;
+    --mark-ink: #0c161b;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-link: var(--link);
+  --color-mark: var(--mark);
+  --color-mark-ink: var(--mark-ink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .text-link {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .highlight {
+    background: linear-gradient(transparent 55%, var(--mark) 55% 92%, transparent 92%);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .highlight {
+      background: linear-gradient(transparent 86%, var(--mark) 86%);
+    }
+  }
+
+  .tag {
+    border: 1px solid var(--rule);
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.875rem;
+  }
 }

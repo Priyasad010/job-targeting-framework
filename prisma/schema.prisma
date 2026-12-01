@@ -32,6 +32,7 @@ model Project {
   repoUrl           String?
   liveUrl           String?
   metrics           Json                         @default("{}")
+  diagramUrls       String[]                     @default([])
   embedding         Unsupported("vector(1536)")?
   createdAt         DateTime                     @default(now())
   updatedAt         DateTime                     @updatedAt
