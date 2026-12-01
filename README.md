@@ -14,8 +14,13 @@ Requirements: Node.js 24 and Docker Desktop.
 npm install
 cp .env.example .env   # then adjust the values
 npm run db:up          # PostgreSQL + pgvector on localhost:5433
-npm run dev            # http://localhost:3000
+npm run db:migrate     # apply migrations
+npm run db:seed        # load prisma/seed.ts
+npm run dev            # http://localhost:3000, health check at /api/health
 ```
+
+Replace the placeholder records in `prisma/seed.ts` with your real data, then run
+`npm run db:seed` again.
 
 ## Scripts
 
