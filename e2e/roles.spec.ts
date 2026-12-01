@@ -1,0 +1,86 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// These tests expect the records in prisma/seed.ts. Update them when the data changes.
+
+const projectTitles = (page: Page, section: string) =>
+  page.getByRole("region", { name: section }).getByRole("heading", { level: 3 });
+
+test("home page without a role lists every project", async ({ page }) => {
+  await page.goto("/");
+  await expect(projectTitles(page, "Projects")).toHaveText([
+    "Osuthuru",
+    "RideProfit",
+    "Smart Class Management System",
+  ]);
+  await expect(page.getByText("Focus:")).toHaveCount(0);
+});
+
+test("a role moves matching projects to the top", async ({ page }) => {
+  await page.goto("/?role=devops");
+  await expect(page.getByText("Focus: Cloud and DevOps")).toBeVisible();
+  await expect(projectTitles(page, "Cloud and DevOps projects")).toHaveText(["Osuthuru"]);
+  await expect(projectTitles(page, "Other work")).toHaveText([
+    "RideProfit",
+    "Smart Class Management System",
+  ]);
+  await expect(projectTitles(page, "Certificates").first()).toHaveText(
+    "Introduction to the Basics of Azure Services",
+  );
+});
+
+test("an unknown role shows the default view", async ({ page }) => {
+  await page.goto("/?role=astronaut");
+  await expect(projectTitles(page, "Projects")).toHaveCount(3);
+  await expect(page.getByText("Focus:")).toHaveCount(0);
+});
+
+test("the role stays selected across routes", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Target role" })
+    .getByRole("link", { name: "Backend" })
+    .click();
+  await expect(page).toHaveURL("/?role=backend");
+
+  await page.getByRole("link", { name: "Skills and evidence" }).click();
+  await expect(page).toHaveURL("/skills?role=backend");
+
+  await page.getByRole("link", { name: "RideProfit" }).first().click();
+  await expect(page).toHaveURL("/projects/rideprofit?role=backend");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("RideProfit");
+
+  await page.getByRole("link", { name: "Back to all work" }).click();
+  await expect(page).toHaveURL("/?role=backend");
+});
+
+test("skills used by the role come first and link to evidence", async ({ page }) => {
+  await page.goto("/skills?role=devops");
+  const rows = page.getByRole("table").locator("tbody tr");
+  await expect(rows.first()).toHaveAttribute("data-match", "true");
+
+  const flags = await rows.evaluateAll((items) =>
+    items.map((item) => item.getAttribute("data-match")),
+  );
+  expect(flags.lastIndexOf("true")).toBeLessThan(flags.indexOf("false"));
+
+  const docker = page.getByRole("row", { name: /^Docker/ });
+  await expect(
+    docker.getByRole("link", { name: "Live site of Osuthuru" }),
+  ).toHaveAttribute("href", "https://osuthuru.alwaysdata.net");
+});
+
+test("a project page shows its diagrams", async ({ page }) => {
+  await page.goto("/projects/smart-class");
+  const diagrams = page.getByRole("img", { name: /architecture diagram/ });
+  await expect(diagrams).toHaveCount(2);
+  for (const diagram of await diagrams.all()) {
+    await diagram.scrollIntoViewIfNeeded();
+    await expect(diagram).not.toHaveJSProperty("naturalWidth", 0);
+  }
+  await expect(page.getByText("Group project", { exact: true })).toBeVisible();
+});
+
+test("an unknown project shows the not-found message", async ({ page }) => {
+  await page.goto("/projects/does-not-exist");
+  await expect(page.getByRole("heading", { name: "Project not found" })).toBeVisible();
+});

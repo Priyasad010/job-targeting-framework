@@ -8,3 +8,6 @@ next-env.d.ts
 src/generated
 prisma/migrations
 AGENTS.md
+test-results
+playwright-report
+public/diagrams

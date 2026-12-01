@@ -1,69 +1,170 @@
-import Image from "next/image";
+import { Suspense } from "react";
 
-export default function Home() {
+import { ProjectList } from "@/components/project-list";
+import { SiteNav } from "@/components/site-nav";
+import { getCredentials, getExperiences, getProfile, getProjects } from "@/lib/data";
+import { externalUrl } from "@/lib/links";
+import { matchesRole, parseRole, splitByRole, type Role } from "@/lib/roles";
+
+export default function HomePage({ searchParams }: PageProps<"/">) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <Suspense fallback={<p role="status">Loading portfolio</p>}>
+      <Portfolio searchParams={searchParams} />
+    </Suspense>
   );
+}
+
+async function Portfolio({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
+  // Awaiting the query first keeps database reads at request time, not build time.
+  const role = parseRole((await searchParams).role);
+  const [profile, projects, experiences, credentials] = await Promise.all([
+    getProfile(),
+    getProjects(),
+    getExperiences(),
+    getCredentials(),
+  ]);
+
+  const work = splitByRole(projects, role);
+  const jobs = splitByRole(experiences, role);
+  const certificates = splitByRole(credentials, role);
+  const github = externalUrl(profile?.githubUrl ?? null);
+  const linkedin = externalUrl(profile?.linkedinUrl ?? null);
+
+  return (
+    <>
+      <SiteNav path="/" role={role} />
+      <main>
+        {profile ? (
+          <section className="py-12">
+            <h1 className="font-display text-5xl leading-none font-bold tracking-tight sm:text-7xl">
+              {profile.name}
+            </h1>
+            <p className="font-display mt-3 text-2xl">{profile.headline}</p>
+            {role && (
+              <p className="mt-1 text-xl">
+                Focus: <span className="highlight font-semibold">{role.label}</span>
+              </p>
+            )}
+            <p className="mt-5 max-w-[68ch]">{profile.bio}</p>
+            <p className="mt-4 flex flex-wrap gap-x-5">
+              {profile.location && <span>{profile.location}</span>}
+              {github && (
+                <a href={github} className="text-link">
+                  GitHub
+                </a>
+              )}
+              {linkedin && (
+                <a href={linkedin} className="text-link">
+                  LinkedIn
+                </a>
+              )}
+            </p>
+          </section>
+        ) : (
+          <p className="py-12">
+            No profile yet. Add your records to prisma/seed.ts and run the seed.
+          </p>
+        )}
+
+        {role && (
+          <section aria-labelledby="matched-heading">
+            <h2 id="matched-heading" className="font-display text-3xl font-bold">
+              {role.label} projects
+            </h2>
+            {work.matched.length > 0 ? (
+              <ProjectList projects={work.matched} role={role} highlighted />
+            ) : (
+              <p className="py-4">No project is tagged for this role yet.</p>
+            )}
+          </section>
+        )}
+
+        {work.others.length > 0 && (
+          <section aria-labelledby="projects-heading" className="mt-8">
+            <h2 id="projects-heading" className="font-display text-3xl font-bold">
+              {role ? "Other work" : "Projects"}
+            </h2>
+            <ProjectList projects={work.others} role={role} />
+          </section>
+        )}
+
+        <section aria-labelledby="experience-heading" className="mt-12">
+          <h2 id="experience-heading" className="font-display text-3xl font-bold">
+            Experience
+          </h2>
+          <ul className="divide-rule divide-y">
+            {[...jobs.matched, ...jobs.others].map((job) => (
+              <li key={job.id} className="py-5">
+                <h3 className="font-display text-xl font-semibold">
+                  <Marked role={role} record={job}>
+                    {job.role}, {job.organization}
+                  </Marked>
+                </h3>
+                <p className="text-muted">{job.period}</p>
+                <ul className="mt-2 max-w-[68ch] list-disc pl-5">
+                  {job.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="certificates-heading" className="mt-12">
+          <h2 id="certificates-heading" className="font-display text-3xl font-bold">
+            Certificates
+          </h2>
+          <ul className="divide-rule divide-y">
+            {[...certificates.matched, ...certificates.others].map((certificate) => {
+              const verify = externalUrl(certificate.verificationUrl);
+              return (
+                <li
+                  key={certificate.id}
+                  className="grid gap-x-6 py-3 sm:grid-cols-[1fr_8rem]"
+                >
+                  <div>
+                    <h3 className="font-semibold">
+                      <Marked role={role} record={certificate}>
+                        {certificate.title}
+                      </Marked>
+                    </h3>
+                    <p className="text-muted">{certificate.issuer}</p>
+                    {verify && (
+                      <a href={verify} className="text-link">
+                        Verify certificate
+                      </a>
+                    )}
+                  </div>
+                  <time
+                    dateTime={certificate.issueDate.toISOString().slice(0, 10)}
+                    className="text-muted tabular-nums sm:text-right"
+                  >
+                    {certificate.issueDate.toLocaleDateString("en-GB", {
+                      month: "short",
+                      year: "numeric",
+                      timeZone: "UTC",
+                    })}
+                  </time>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      </main>
+    </>
+  );
+}
+
+function Marked({
+  role,
+  record,
+  children,
+}: {
+  role: Role | null;
+  record: { roleTags: string[] };
+  children: React.ReactNode;
+}) {
+  const matched = role !== null && matchesRole(record, role);
+  return <span className={matched ? "highlight" : undefined}>{children}</span>;
 }

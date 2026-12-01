@@ -59,8 +59,11 @@ Run all of these before reporting a task as done. Report any failure with its ou
 ```bash
 npm run typecheck
 npm run lint
+npm run format:check
 npx prisma validate
+npm test
 npm run build
+npm run test:e2e   # after a build, with the database running and seeded
 ```
 
 ## Git rules
