@@ -1,5 +1,5 @@
 /**
- * Seed template. Replace the placeholder records with your real, verifiable data.
+ * Seed data. Edit these records, then run `npm run db:seed`.
  *
  * - Each record needs a stable `id`. Re-running the seed updates records by `id`.
  * - Give real records an `id` that does NOT start with "placeholder-".
@@ -19,37 +19,192 @@ const PLACEHOLDER_PREFIX = "placeholder-";
 
 const profiles: Seeded<Prisma.ProfileCreateInput>[] = [
   {
-    id: "placeholder-profile",
-    name: "PLACEHOLDER Name",
-    headline: "PLACEHOLDER Headline",
-    bio: "PLACEHOLDER Bio",
-    githubUrl: null,
-    linkedinUrl: null,
-    location: null,
+    id: "profile",
+    name: "Lasitha Priyasad",
+    headline: "Full-Stack Developer (Web & Android)",
+    bio: "Industrial Information Technology undergraduate at Uva Wellassa University (graduating 2027) building full-stack web and Android products. Experienced with React, Node.js, PostgreSQL and Kotlin through team and personal projects, including an AI-assisted attendance system built in Agile-Scrum sprints, and with PHP through a web development internship at SaiKet Systems.",
+    githubUrl: "https://github.com/Priyasad010",
+    linkedinUrl: "https://www.linkedin.com/in/lasitha-priyasad-3184732ab",
+    location: "Bibile, Sri Lanka",
   },
 ];
 
 const projects: Seeded<Prisma.ProjectCreateInput>[] = [
   {
-    id: "placeholder-project",
-    title: "PLACEHOLDER Project",
-    slug: "placeholder-project",
-    summary: "PLACEHOLDER What the project does and your part in it",
-    architectureNotes: null,
-    techStack: ["PLACEHOLDER"],
-    roleTags: ["devops"],
+    id: "project-smart-class",
+    title: "Smart Class Management System",
+    slug: "smart-class",
+    summary:
+      "Group project (team of 4): a web platform for Thusitha Institute covering attendance, payments, exams, seat allocation and parent notifications, with AI-assisted attendance validation. My part: the Admin Hub (audit log, promotions, contact messages, reports), the landing, courses and teachers pages, the login and authentication flow, and the Node.js controllers for auth, users, reports, promotions and contact.",
+    architectureNotes:
+      "React web app, Node.js/Express API with role-based access, PostgreSQL, and a Python FastAPI computer vision service. A QR scan count is compared with an estimated head count, and face verification runs only on a mismatch.",
+    techStack: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Chart.js",
+      "Node.js",
+      "Express",
+      "JWT",
+      "PostgreSQL",
+      "Python",
+      "FastAPI",
+      "YOLOv8",
+      "OpenCV",
+      "dlib",
+      "MediaPipe",
+      "Moodle",
+      "Twilio",
+      "Stripe",
+      "Google Sheets API",
+      "Vercel",
+      "Render",
+      "Neon",
+      "Cloudinary",
+    ],
+    roleTags: ["full-stack", "backend"],
+    repoUrl: "https://github.com/Priyasad010/Smart-Class-Management-System",
+    liveUrl: null,
+    metrics: { teamSize: 4, featureModules: 13, scrumSprints: 4 },
+  },
+  {
+    id: "project-rideprofit",
+    title: "RideProfit",
+    slug: "rideprofit",
+    summary:
+      "Personal project: an Android app with a floating overlay that rates ride requests green, amber or red by profit per km for Sri Lankan ride-hailing drivers, with an API, admin dashboard and bank-transfer billing system, in English, Sinhala and Tamil. Built and unit-tested; currently in testing.",
+    architectureNotes:
+      "An Android AccessibilityService reads the ride request and a profit engine drives the overlay, with history in a Room database. The app syncs with a Node.js API backed by PostgreSQL, which a Next.js admin dashboard also uses. GitHub Actions runs the tests.",
+    techStack: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Room",
+      "WorkManager",
+      "AccessibilityService",
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Neon",
+      "Next.js",
+      "Tailwind CSS",
+      "Vercel",
+      "GitHub Actions",
+    ],
+    roleTags: ["full-stack", "backend"],
     repoUrl: null,
     liveUrl: null,
-    metrics: {},
+    metrics: { unitTests: 169, languages: 3 },
+  },
+  {
+    id: "project-osuthuru",
+    title: "Osuthuru",
+    slug: "osuthuru",
+    summary:
+      "Herbal and Ayurvedic e-commerce platform for Sri Lanka in English and Sinhala, with a herb dictionary, dosha quiz, safety warnings, QR product verification and an admin dashboard with sales forecasting. Version 2 rebuild of an earlier four-member university project.",
+    architectureNotes:
+      "PHP 8.3 application without a framework on MySQL 8, with a separate Python FastAPI service for recommendations and sales forecasts and a PHP fallback. Docker setup for development and production, with PHPUnit and pytest running in GitHub Actions.",
+    techStack: [
+      "PHP",
+      "Apache",
+      "MySQL",
+      "Bootstrap",
+      "JavaScript",
+      "Chart.js",
+      "Python",
+      "FastAPI",
+      "Docker",
+      "Caddy",
+      "GitHub Actions",
+      "PHPUnit",
+      "pytest",
+      "PayHere",
+      "Stripe",
+      "Gemini API",
+    ],
+    roleTags: ["full-stack", "backend", "devops"],
+    repoUrl: null, // The repository is private.
+    liveUrl: "https://osuthuru.alwaysdata.net",
+    metrics: { paymentMethods: 4, languages: 2 },
   },
 ];
 
+// Where a certificate covers several days, issueDate is the last day.
+// Not listed yet because the exact issue date is unknown (both from CODL, University of
+// Moratuwa; verify at https://open.uom.lk/verify):
+//   - Front-End Web Development (code ZYz9HFs2GD)
+//   - Web Design for Beginners (code uLtyGopAHG)
 const credentials: Seeded<Prisma.CredentialCreateInput>[] = [
   {
-    id: "placeholder-credential",
-    title: "PLACEHOLDER Certification or course",
-    issuer: "PLACEHOLDER Issuer",
-    issueDate: new Date("2000-01-01"),
+    id: "credential-azure-basics",
+    title: "Introduction to the Basics of Azure Services",
+    issuer: "Microsoft Learning via Simplilearn SkillUP",
+    issueDate: new Date("2026-10-22"),
+    verificationUrl: null,
+    roleTags: ["devops"],
+  },
+  {
+    id: "credential-pmp-basics",
+    title: "PMP Basics",
+    issuer: "Simplilearn SkillUP",
+    issueDate: new Date("2026-10-21"),
+    verificationUrl: null,
+    roleTags: [],
+  },
+  {
+    id: "credential-business-analytics-excel",
+    title: "Business Analytics with Excel",
+    issuer: "Microsoft Learning via Simplilearn SkillUP",
+    issueDate: new Date("2026-01-08"),
+    verificationUrl: null,
+    roleTags: [],
+  },
+  {
+    id: "credential-deepseek-beginners",
+    title: "DeepSeek for Beginners",
+    issuer: "Simplilearn SkillUP",
+    issueDate: new Date("2026-01-02"),
+    verificationUrl: null,
+    roleTags: [],
+  },
+  {
+    id: "credential-python-beginners",
+    title: "Python for Beginners",
+    issuer: "CODL, University of Moratuwa",
+    issueDate: new Date("2026-01-02"),
+    verificationUrl: null,
+    roleTags: ["backend"],
+  },
+  {
+    id: "credential-ai-ml-stage-1",
+    title: "AI/ML Engineer - Stage 1",
+    issuer: "SLIIT, Faculty of Computing",
+    issueDate: new Date("2025-11-23"),
+    verificationUrl: null,
+    roleTags: ["backend"],
+  },
+  {
+    id: "credential-creative-design-season-22",
+    title: "Creative Design Workshop (Season 22)",
+    issuer: "Southern IRAA",
+    issueDate: new Date("2025-10-27"),
+    verificationUrl: null,
+    roleTags: [],
+  },
+  {
+    id: "credential-creative-design-season-20",
+    title: "Creative Design Workshop (Season 20)",
+    issuer: "Southern IRAA",
+    issueDate: new Date("2025-05-24"),
+    verificationUrl: null,
+    roleTags: [],
+  },
+  {
+    id: "credential-python-workshop-season-09",
+    title: "Programming with Python Workshop (Season 09)",
+    issuer: "Southern IRAA",
+    issueDate: new Date("2024-08-08"),
     verificationUrl: null,
     roleTags: ["backend"],
   },
@@ -57,12 +212,25 @@ const credentials: Seeded<Prisma.CredentialCreateInput>[] = [
 
 const experiences: Seeded<Prisma.ExperienceCreateInput>[] = [
   {
-    id: "placeholder-experience",
-    role: "PLACEHOLDER Role",
-    organization: "PLACEHOLDER Organization",
-    period: "PLACEHOLDER Period",
-    highlights: ["PLACEHOLDER Highlight"],
-    roleTags: ["full-stack"],
+    id: "experience-saiket-web-intern",
+    role: "Web Development Intern",
+    organization: "SaiKet Systems",
+    period: "2025 - 2026",
+    highlights: [
+      "Developed PHP programs applying object-oriented design: a User base class with Admin and Customer subclasses using inheritance and method overriding.",
+      "Built a user registration form with Customer/Admin account types that submits to a PHP handler, sanitising user input with htmlspecialchars.",
+    ],
+    roleTags: ["backend", "full-stack"],
+  },
+  {
+    id: "experience-leo-club-designer",
+    role: "Assistant Designer",
+    organization: "Leo Club of Uva Wellassa University",
+    period: "2025 - 2026",
+    highlights: [
+      "Create graphic design and video editing content to promote club events.",
+    ],
+    roleTags: [],
   },
 ];
 
