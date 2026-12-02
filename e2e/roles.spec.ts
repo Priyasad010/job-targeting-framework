@@ -115,3 +115,34 @@ test("the public job matcher demo shows a labelled example and serves PDFs", asy
     expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
   }
 });
+
+test("the footer shows the live site status from /api/health", async ({ page }) => {
+  await page.goto("/");
+  const status = page.getByRole("status").filter({ hasText: "Site status" });
+  await expect(status).toContainText("Site status: Operational");
+  await expect(status).toContainText("Database answered in");
+  await expect(status.getByRole("link", { name: "Raw status" })).toHaveAttribute(
+    "href",
+    "/api/health",
+  );
+});
+
+test("a shared link has a preview image, and search engines skip the matcher", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(image).toContain("/opengraph-image");
+  expect(await page.locator('meta[property="og:title"]').getAttribute("content")).toBe(
+    "Portfolio and proof of work",
+  );
+
+  const picture = await request.get("/opengraph-image");
+  expect(picture.status()).toBe(200);
+  expect(picture.headers()["content-type"]).toBe("image/png");
+
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Disallow: /match");
+  expect(robots).toContain("Disallow: /api/");
+});

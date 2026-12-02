@@ -22,7 +22,9 @@
     "db:embed": "tsx scripts/embed.ts",
     "ai:models": "tsx scripts/list-models.ts",
     "demo:export": "tsx scripts/export-demo.ts",
-    "demo:list": "tsx scripts/list-matches.ts"
+    "demo:list": "tsx scripts/list-matches.ts",
+    "db:deploy": "prisma migrate deploy",
+    "ci": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

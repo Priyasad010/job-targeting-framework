@@ -20,5 +20,35 @@ services:
       retries: 10
       start_period: 10s
 
+  # ---- The full app, for trying the Docker image locally ----
+  # docker compose --profile app up --build      then open http://localhost:3001
+  migrate:
+    profiles: ["app"]
+    build:
+      context: .
+      target: migrate
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-career}:${POSTGRES_PASSWORD:-career_local_only}@db:5432/${POSTGRES_DB:-career}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    profiles: ["app"]
+    build:
+      context: .
+      target: run
+    image: job-targeting
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-career}:${POSTGRES_PASSWORD:-career_local_only}@db:5432/${POSTGRES_DB:-career}
+    ports:
+      - "127.0.0.1:3001:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
 volumes:
   pgdata:

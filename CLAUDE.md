@@ -58,6 +58,19 @@ These rules are mandatory and must be enforced in code, not only in the prompt.
 - Code that reads environment settings or cookies must run per request (call
   `connection()`); otherwise a build with no settings bakes the result into the page.
 
+## Deployment rules
+
+- The public site runs without AI keys. Do not add `GEMINI_API_KEY`, `MATCHER_ACCESS_CODE` or
+  `AUTH_SECRET` to production unless the owner asks; the matcher is then switched off and
+  `/demo` is the showcase.
+- `BUILD_STANDALONE=1` is set only inside the Dockerfile. Do not enable `output: "standalone"`
+  for every build (Vercel does not need it).
+- The Docker image must never contain `.env` (see `.dockerignore`) and must run as a non-root user.
+- CI (`.github/workflows/ci.yml`) must stay green. Keep GitHub Actions pinned to a major
+  version and give every job only the permissions it needs.
+- Never put database addresses or keys in files or commit messages. For a one-off command
+  against production, set `DATABASE_URL` in the terminal session only.
+
 ## Database rules
 
 - The database is the single source of truth for portfolio and resume content.
