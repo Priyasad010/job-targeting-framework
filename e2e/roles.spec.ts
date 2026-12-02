@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { expect, test, type Page } from "@playwright/test";
 
 // These tests expect the records in prisma/seed.ts. Update them when the data changes.
@@ -83,4 +85,33 @@ test("a project page shows its diagrams", async ({ page }) => {
 test("an unknown project shows the not-found message", async ({ page }) => {
   await page.goto("/projects/does-not-exist");
   await expect(page.getByRole("heading", { name: "Project not found" })).toBeVisible();
+});
+
+// Read from the saved demo, so the test follows whichever demo is committed.
+const demo = JSON.parse(readFileSync("src/lib/demo/example-match.json", "utf8")) as {
+  payload: { rejected: unknown[] };
+};
+
+test("the public job matcher demo shows a labelled example and serves PDFs", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Job matcher demo" }).click();
+  await expect(page).toHaveURL("/demo");
+
+  await expect(
+    page.getByRole("complementary", { name: "About this demo" }),
+  ).toContainText(/Sample output|Recorded from a real run/);
+  await expect(page.getByText("Match score")).toBeVisible();
+  // The "removed" section exists only when the checker removed something from the saved demo.
+  const removed = page.getByText("Removed because the records do not support them");
+  if (demo.payload.rejected.length > 0) await expect(removed).toBeVisible();
+  else await expect(removed).toHaveCount(0);
+
+  for (const name of ["cv", "cover-letter"]) {
+    const response = await page.request.get(`/demo/${name}.pdf`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("application/pdf");
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  }
 });

@@ -1,0 +1,251 @@
+{
+  "source": "recorded",
+  "recordedOn": "2026-12-02",
+  "model": "gemini-3.5-flash-lite",
+  "jobTitle": "Full-Stack Developer Intern",
+  "company": "Example Company",
+  "jobSummary": "Experience building web applications with PHP or Node.js; Good knowledge of a relational database such as PostgreSQL or MySQL; Experience designing REST APIs; Front-end experience with React or Next.js; Familiarity with Docker and basic CI/CD; Knowledge of a cloud platform such as Azure or AWS; Experience with Kubernetes; Good written English and the ability to work independently in a remote team",
+  "matchScore": 85,
+  "payload": {
+    "version": 1,
+    "model": "gemini-3.5-flash-lite",
+    "recordIds": [
+      "project-osuthuru",
+      "project-smart-class",
+      "project-rideprofit",
+      "experience-saiket-web-intern",
+      "experience-leo-club-designer",
+      "credential-azure-basics",
+      "credential-ai-ml-stage-1",
+      "credential-deepseek-beginners",
+      "credential-python-beginners",
+      "credential-business-analytics-excel"
+    ],
+    "records": [
+      {
+        "id": "project-osuthuru",
+        "kind": "project",
+        "title": "Osuthuru",
+        "slug": "osuthuru"
+      },
+      {
+        "id": "project-smart-class",
+        "kind": "project",
+        "title": "Smart Class Management System",
+        "slug": "smart-class"
+      },
+      {
+        "id": "project-rideprofit",
+        "kind": "project",
+        "title": "RideProfit",
+        "slug": "rideprofit"
+      },
+      {
+        "id": "experience-saiket-web-intern",
+        "kind": "experience",
+        "title": "Web Development Intern",
+        "slug": null
+      },
+      {
+        "id": "experience-leo-club-designer",
+        "kind": "experience",
+        "title": "Assistant Designer",
+        "slug": null
+      },
+      {
+        "id": "credential-azure-basics",
+        "kind": "credential",
+        "title": "Introduction to the Basics of Azure Services",
+        "slug": null
+      },
+      {
+        "id": "credential-ai-ml-stage-1",
+        "kind": "credential",
+        "title": "AI/ML Engineer - Stage 1",
+        "slug": null
+      },
+      {
+        "id": "credential-deepseek-beginners",
+        "kind": "credential",
+        "title": "DeepSeek for Beginners",
+        "slug": null
+      },
+      {
+        "id": "credential-python-beginners",
+        "kind": "credential",
+        "title": "Python for Beginners",
+        "slug": null
+      },
+      {
+        "id": "credential-business-analytics-excel",
+        "kind": "credential",
+        "title": "Business Analytics with Excel",
+        "slug": null
+      }
+    ],
+    "requirements": [
+      {
+        "text": "Experience building web applications with PHP or Node.js",
+        "kind": "technical",
+        "importance": "must",
+        "status": "met",
+        "evidenceIds": [
+          "project-osuthuru",
+          "project-smart-class",
+          "project-rideprofit",
+          "experience-saiket-web-intern"
+        ],
+        "downgraded": false
+      },
+      {
+        "text": "Good knowledge of a relational database such as PostgreSQL or MySQL",
+        "kind": "technical",
+        "importance": "must",
+        "status": "met",
+        "evidenceIds": ["project-osuthuru", "project-smart-class", "project-rideprofit"],
+        "downgraded": false
+      },
+      {
+        "text": "Experience designing REST APIs",
+        "kind": "technical",
+        "importance": "must",
+        "status": "met",
+        "evidenceIds": ["project-osuthuru", "project-smart-class", "project-rideprofit"],
+        "downgraded": false
+      },
+      {
+        "text": "Front-end experience with React or Next.js",
+        "kind": "technical",
+        "importance": "nice",
+        "status": "met",
+        "evidenceIds": ["project-smart-class", "project-rideprofit"],
+        "downgraded": false
+      },
+      {
+        "text": "Familiarity with Docker and basic CI/CD",
+        "kind": "technical",
+        "importance": "nice",
+        "status": "met",
+        "evidenceIds": ["project-osuthuru", "project-rideprofit"],
+        "downgraded": false
+      },
+      {
+        "text": "Knowledge of a cloud platform such as Azure or AWS",
+        "kind": "technical",
+        "importance": "nice",
+        "status": "partial",
+        "evidenceIds": ["credential-azure-basics"],
+        "downgraded": false
+      },
+      {
+        "text": "Experience with Kubernetes",
+        "kind": "technical",
+        "importance": "nice",
+        "status": "missing",
+        "evidenceIds": [],
+        "downgraded": false
+      },
+      {
+        "text": "Good written English and the ability to work independently in a remote team",
+        "kind": "soft",
+        "importance": "must",
+        "status": "met",
+        "evidenceIds": ["project-osuthuru", "project-rideprofit"],
+        "downgraded": false
+      }
+    ],
+    "summary": {
+      "text": "Full-stack developer with practical experience building web applications using PHP, Node.js, React, and Next.js. Skilled in implementing relational database architectures with MySQL and PostgreSQL, alongside developing REST APIs and automated testing pipelines. Experienced in containerised environments using Docker and GitHub Actions.",
+      "sourceIds": [
+        "project-osuthuru",
+        "project-smart-class",
+        "project-rideprofit",
+        "experience-saiket-web-intern"
+      ],
+      "skills": [
+        "PHP",
+        "Node.js",
+        "React",
+        "Next.js",
+        "MySQL",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    "bullets": [
+      {
+        "text": "Developed the Osuthuru herbal and Ayurvedic e-commerce platform using PHP 8.3 and MySQL 8, featuring a herb dictionary, dosha quiz, and admin dashboard with sales forecasting.",
+        "sourceIds": ["project-osuthuru"],
+        "skills": [
+          "PHP",
+          "MySQL",
+          "Bootstrap",
+          "JavaScript",
+          "Chart.js",
+          "Python",
+          "FastAPI"
+        ]
+      },
+      {
+        "text": "Built the Admin Hub, authentication flow, and Node.js controllers for auth, users, reports, promotions, and contact messages as part of a four-member team for the Smart Class Management System.",
+        "sourceIds": ["project-smart-class"],
+        "skills": ["React", "Node.js", "Express", "JWT", "PostgreSQL"]
+      },
+      {
+        "text": "Engineered the RideProfit Android app and its accompanying Node.js API and Next.js admin dashboard backed by PostgreSQL and Prisma.",
+        "sourceIds": ["project-rideprofit"],
+        "skills": [
+          "Kotlin",
+          "Jetpack Compose",
+          "Room",
+          "Node.js",
+          "Express",
+          "TypeScript",
+          "Prisma",
+          "PostgreSQL",
+          "Next.js",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        "text": "Implemented object-oriented PHP programs including User base classes with Admin and Customer subclasses using inheritance and method overriding during an internship at SaiKet Systems.",
+        "sourceIds": ["experience-saiket-web-intern"],
+        "skills": ["PHP"]
+      },
+      {
+        "text": "Configured Docker setups for development and production environments, and ran PHPUnit and pytest in GitHub Actions.",
+        "sourceIds": ["project-osuthuru"],
+        "skills": ["Docker", "PHPUnit", "pytest", "GitHub Actions"]
+      },
+      {
+        "text": "Built a user registration form with Customer and Admin account types that submits to a PHP handler with input sanitisation using htmlspecialchars.",
+        "sourceIds": ["experience-saiket-web-intern"],
+        "skills": ["PHP"]
+      },
+      {
+        "text": "Wrote 169 unit tests for the RideProfit application and configured GitHub Actions to run the test suite automatically.",
+        "sourceIds": ["project-rideprofit"],
+        "skills": ["GitHub Actions"]
+      }
+    ],
+    "coverLetter": [
+      {
+        "text": "I am applying for the Full-Stack Developer Intern position at Example Company. My academic and project experience includes building full-stack web applications and services using PHP, Node.js, React, and Next.js.",
+        "sourceIds": ["project-osuthuru", "project-smart-class", "project-rideprofit"],
+        "skills": ["PHP", "Node.js", "React", "Next.js"]
+      },
+      {
+        "text": "In my work on the Osuthuru e-commerce platform and the RideProfit application, I designed REST APIs and worked with relational databases such as MySQL and PostgreSQL. I have also built administrative dashboards and integrated Python services for data processing and forecasting.",
+        "sourceIds": ["project-osuthuru", "project-rideprofit"],
+        "skills": ["MySQL", "PostgreSQL", "Python", "FastAPI"]
+      },
+      {
+        "text": "My experience extends to containerisation with Docker and configuring CI pipelines with GitHub Actions to run automated PHPUnit and pytest suites. I also gained practical exposure to object-oriented programming in PHP during my web development internship at SaiKet Systems.",
+        "sourceIds": ["project-osuthuru", "experience-saiket-web-intern"],
+        "skills": ["Docker", "GitHub Actions", "PHPUnit", "pytest", "PHP"]
+      }
+    ],
+    "rejected": []
+  }
+}

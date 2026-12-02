@@ -13,5 +13,10 @@ export default defineConfig({
     command: `npm run start -- --port ${port}`,
     url: `http://localhost:${port}/api/health`,
     reuseExistingServer: false,
+    // Fixed values, so the access-gate tests do not depend on the developer's .env.
+    env: {
+      MATCHER_ACCESS_CODE: "test-access-code-1234",
+      AUTH_SECRET: "test-secret-with-enough-length",
+    },
   },
 });
