@@ -81,6 +81,50 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # Lighthouse scores for the main pages. Accessibility, best practices and SEO must stay
+  # high; performance only warns, because it varies a lot between runners.
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: career
+          POSTGRES_PASSWORD: career_ci_only
+          POSTGRES_DB: career
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U career -d career"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://career:career_ci_only@localhost:5432/career
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Create the tables and load the portfolio data
+        run: |
+          npx prisma migrate deploy
+          npx prisma db seed
+      - run: npm run build
+      - run: npx lhci autorun
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          if-no-files-found: ignore
+          retention-days: 14
+
   # Builds the Docker image and checks that it starts. Publishes it only from main.
   docker:
     name: Docker image

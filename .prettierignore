@@ -11,3 +11,4 @@ AGENTS.md
 test-results
 playwright-report
 public/diagrams
+.lighthouseci

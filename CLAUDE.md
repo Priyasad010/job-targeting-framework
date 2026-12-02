@@ -103,6 +103,7 @@ npx prisma validate
 npm test
 npm run build
 npm run test:e2e   # after a build, with the database running and seeded
+npx lhci autorun   # after a build; Lighthouse scores (also runs in CI)
 ```
 
 ## Git rules
