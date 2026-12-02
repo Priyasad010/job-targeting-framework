@@ -13,7 +13,13 @@ function createClient(): PrismaClient {
     throw new Error("DATABASE_URL is not set");
   }
 
-  const adapter = new PrismaPg({ connectionString, connectionTimeoutMillis: 3000 });
+  const adapter = new PrismaPg({
+    connectionString,
+    // A sleeping serverless database (Neon free) can take a few seconds to wake up.
+    connectionTimeoutMillis: 10_000,
+    // Serverless functions each open their own pool, so keep it small.
+    max: 5,
+  });
   return new PrismaClient({ adapter });
 }
 

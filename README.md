@@ -1,5 +1,7 @@
 # Job-Targeting Career & Proof-of-Work Framework
 
+[![CI](https://github.com/Priyasad010/job-targeting-framework/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Priyasad010/job-targeting-framework/actions/workflows/ci.yml)
+
 A developer portfolio that adapts to target roles and generates CVs and cover letters
 grounded in verified database records.
 
@@ -90,6 +92,50 @@ changes.
 | `npm run format`    | Format files with Prettier            |
 | `npm run db:up`     | Start the database and wait for it    |
 | `npm run db:down`   | Stop the database (data is preserved) |
+
+## Docker
+
+```bash
+docker build -t job-targeting .                # the production image (about 300 MB, runs as a normal user)
+docker compose --profile app up --build -d     # database + migrations + app on http://localhost:3001
+docker compose --profile app stop app          # stop the app, keep the database
+```
+
+The image never contains `.env`. Pass settings with `-e` or compose.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push to `main` or `dev` and every pull request
+into `main`:
+
+| Job           | What it checks                                                                |
+| ------------- | ----------------------------------------------------------------------------- |
+| Quality       | formatting, lint, types, Prisma schema, unit tests, production build          |
+| Browser tests | Playwright against a real PostgreSQL with pgvector, loaded with the seed data |
+| Docker image  | builds the image and starts it; from `main` it is published to ghcr.io        |
+
+`npm run ci` runs the quality checks locally.
+
+## Deployment (free: Vercel + Neon)
+
+1. **Database:** create a free Neon project (region Singapore). Neon shows two connection
+   strings: a _direct_ one and a _pooled_ one (its host contains `-pooler`). Use the direct one
+   for step 2 (Prisma migrations do not work through the pooler) and the pooled one for the
+   site in step 3. Remove `&channel_binding=require` from either if it is there.
+2. **Load the data once** with the direct string (it stays in the terminal, never in a file):
+   ```powershell
+   $env:DATABASE_URL = "<the direct Neon connection string>"
+   npm run db:deploy      # creates the tables and the vector extension
+   npm run db:seed        # your records
+   npm run db:embed       # only needed for the private matcher
+   ```
+3. **Site:** import this repository in Vercel, set `DATABASE_URL` to the pooled string (and nothing else), deploy.
+   Set the function region to Singapore in Vercel's project settings.
+4. Every push to `main` now deploys automatically.
+
+The public site has no AI keys, so the matcher shows as switched off and `/demo` is the
+showcase. Set `GEMINI_API_KEY`, `MATCHER_ACCESS_CODE` and `AUTH_SECRET` only if you want the
+private matcher online. The footer shows the live result of `/api/health`.
 
 ## Branching
 
