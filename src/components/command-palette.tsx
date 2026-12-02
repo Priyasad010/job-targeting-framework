@@ -21,8 +21,8 @@ export function CommandPalette() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
+  const fetching = useRef(false);
 
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [data, setData] = useState<PaletteData | null>(null);
@@ -55,30 +55,31 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // The dialog element itself is the source of truth for "open", so pressing a key right
+  // after Escape can never meet a stale React state.
   function openPalette() {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
     setRoleId(new URLSearchParams(window.location.search).get("role"));
     setQuery("");
     setActive(0);
-    setOpen(true);
+    dialog.showModal();
+    inputRef.current?.focus();
+    if (!data && !fetching.current) {
+      fetching.current = true;
+      fetch("/api/palette")
+        .then((response) => response.json())
+        .then((body: PaletteData) => setData(body))
+        .catch(() => setData({ projects: [], github: null, linkedin: null }))
+        .finally(() => {
+          fetching.current = false;
+        });
+    }
   }
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (open && !dialog.open) {
-      dialog.showModal();
-      inputRef.current?.focus();
-      if (!data) {
-        fetch("/api/palette")
-          .then((response) => response.json())
-          .then((body: PaletteData) => setData(body))
-          .catch(() => setData({ projects: [], github: null, linkedin: null }));
-      }
-    } else if (!open && dialog.open) {
-      dialog.close();
-    }
-  }, [open, data]);
+  function closePalette() {
+    dialogRef.current?.close();
+  }
 
   const items = useMemo(
     () => filterItems(buildItems({ data, pathname, currentRoleId: roleId }), query),
@@ -92,7 +93,7 @@ export function CommandPalette() {
 
   function run(item: PaletteItem | undefined) {
     if (!item) return;
-    setOpen(false);
+    closePalette();
     if (item.action.type === "navigate") router.push(item.action.href);
     else if (item.action.type === "external") {
       window.open(item.action.url, "_blank", "noopener,noreferrer");
@@ -142,9 +143,8 @@ export function CommandPalette() {
       <dialog
         ref={dialogRef}
         aria-label="Quick search"
-        onClose={() => setOpen(false)}
         onClick={(event) => {
-          if (event.target === dialogRef.current) setOpen(false);
+          if (event.target === dialogRef.current) closePalette();
         }}
         className="panel text-ink m-auto mt-[12vh] w-[min(36rem,92vw)] p-0 backdrop:bg-black/60"
       >

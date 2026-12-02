@@ -108,7 +108,7 @@ const projects: Seeded<Prisma.ProjectCreateInput>[] = [
     title: "Osuthuru",
     slug: "osuthuru",
     summary:
-      "Herbal and Ayurvedic e-commerce platform for Sri Lanka in English and Sinhala, with a herb dictionary, dosha quiz, safety warnings, QR product verification and an admin dashboard with sales forecasting. Version 2 rebuild of an earlier four-member university project.",
+      "Herbal and Ayurvedic e-commerce platform for Sri Lanka in English and Sinhala, with a herb dictionary, dosha quiz, safety warnings, QR product verification and an admin dashboard with sales forecasting. Version 2, rebuilt by me alone from an earlier four-member university project.",
     architectureNotes:
       "PHP 8.3 application without a framework on MySQL 8, with a separate Python FastAPI service for recommendations and sales forecasts and a PHP fallback. Docker setup for development and production, with PHPUnit and pytest running in GitHub Actions.",
     techStack: [
