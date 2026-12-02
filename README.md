@@ -32,6 +32,42 @@ Portfolio content lives in `prisma/seed.ts`. Edit it, then run `npm run db:seed`
 Add `?role=devops`, `?role=backend` or `?role=full-stack` to move matching work to the
 top.
 
+## Job matcher
+
+`/match` turns a job description into a score, a CV and a cover letter (PDF), using only your
+database records. It is private (access code) because every run uses an AI quota.
+`/demo` is public: a saved example that costs nothing to show.
+
+### Free setup (no card)
+
+A Google AI Studio key does both the writing and the embeddings.
+
+1. Create a key at https://aistudio.google.com and put it in `.env`:
+   `GEMINI_API_KEY=...`, plus `MATCHER_ACCESS_CODE` and `CV_CONTACT_EMAIL`
+   (`AUTH_SECRET` needs 16+ random characters).
+2. `npm run ai:models` lists the models your key can use. Set `MATCHER_MODEL` and
+   `EMBEDDING_MODEL` in `.env` if the defaults are not in the list.
+3. `npm run db:embed`, then `npm run dev` and open `/match`.
+
+The free Gemini tier may use what you send to improve Google products. Send only public
+text. Limits are per project; see https://aistudio.google.com/rate-limit.
+
+Paid alternatives: set `ANTHROPIC_API_KEY` (Claude) and/or `OPENAI_API_KEY` (embeddings).
+`MATCHER_PROVIDER` (`gemini` or `anthropic`) and `EMBEDDING_PROVIDER` (`gemini` or
+`openai`) override the automatic choice. Embeddings from different providers cannot be
+compared, so run `npm run db:embed` again after changing either.
+
+### Recording a real demo
+
+After a real run, `npm run demo:export -- <match id>` saves it as `/demo`. The job
+description is not saved and the company name is replaced.
+
+### How it stays honest
+
+Records are found with pgvector, the model must cite record ids for every claim, and the
+server drops any claim whose ids, skills or numbers the cited records do not show. The
+score is computed by the server. See `src/lib/matcher/validate.ts`.
+
 ## Testing
 
 ```bash

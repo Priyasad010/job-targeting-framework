@@ -7,6 +7,7 @@ export function SiteNav({ path, role }: { path: string; role: Role | null }) {
   const pages = [
     { href: "/", label: "Work" },
     { href: "/skills", label: "Skills and evidence" },
+    { href: "/demo", label: "Job matcher demo" },
   ];
   const options = [null, ...ROLES];
 

@@ -84,3 +84,26 @@ test("an unknown project shows the not-found message", async ({ page }) => {
   await page.goto("/projects/does-not-exist");
   await expect(page.getByRole("heading", { name: "Project not found" })).toBeVisible();
 });
+
+test("the public job matcher demo shows a labelled example and serves PDFs", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Job matcher demo" }).click();
+  await expect(page).toHaveURL("/demo");
+
+  await expect(
+    page.getByRole("complementary", { name: "About this demo" }),
+  ).toContainText(/Sample output|Recorded from a real run/);
+  await expect(page.getByText("Match score")).toBeVisible();
+  await expect(
+    page.getByText("Removed because the records do not support them"),
+  ).toBeVisible();
+
+  for (const name of ["cv", "cover-letter"]) {
+    const response = await page.request.get(`/demo/${name}.pdf`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("application/pdf");
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  }
+});
