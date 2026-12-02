@@ -20,6 +20,16 @@ Anthropic Claude API.
   before using caching, dynamic rendering or route segment options.
 - Import through the `@/*` alias for anything under `src/`.
 
+## UI rules
+
+- Colours come from the tokens in `src/app/globals.css` (dark default, light via
+  `data-theme`). Do not hard-code colours. Amber (`mark`) means "fits the chosen role".
+- Never name a colour token `--color-base`: it clashes with Tailwind's `text-base` font size.
+  The page background token is `canvas`.
+- Education and the profile photo come from the database (`Education`, `Profile.photoUrl`).
+- Hooks such as `usePathname` need a `<Suspense>` boundary on dynamic routes.
+- `e2e/a11y.spec.ts` must stay green. Browser tests run against the last `npm run build`.
+
 ## TypeScript rules
 
 - `strict` stays enabled.

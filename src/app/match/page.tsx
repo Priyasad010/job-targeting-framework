@@ -27,7 +27,7 @@ async function Matcher() {
   const allowed = configured && (await hasSession());
 
   return (
-    <main className="py-10">
+    <div className="py-10">
       <Link href="/" className="text-link">
         Back to portfolio
       </Link>
@@ -53,7 +53,7 @@ async function Matcher() {
       ) : (
         <AccessForm />
       )}
-    </main>
+    </div>
   );
 }
 

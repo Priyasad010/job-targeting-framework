@@ -1,122 +1,66 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 
-import { SiteNav } from "@/components/site-nav";
-import { getProjects } from "@/lib/data";
-import { parseRole, withRole } from "@/lib/roles";
-import { buildSkillMatrix } from "@/lib/skills";
+import { EvidenceMatrixTable } from "@/components/evidence-matrix";
+import { RoleConsole } from "@/components/role-console";
+import { getCredentials, getExperiences, getProjects } from "@/lib/data";
+import { buildEvidenceMatrix } from "@/lib/matrix";
+import { parseRole } from "@/lib/roles";
 
-export const metadata: Metadata = { title: "Skills and evidence" };
+export const metadata: Metadata = {
+  title: "Skills and evidence",
+  description: "Every skill next to the projects, work and courses that show it.",
+};
 
 export default function SkillsPage({ searchParams }: PageProps<"/skills">) {
   return (
-    <Suspense fallback={<p role="status">Loading skills</p>}>
-      <SkillMatrix searchParams={searchParams} />
+    <Suspense
+      fallback={
+        <p role="status" className="text-muted py-16">
+          Loading skills
+        </p>
+      }
+    >
+      <Skills searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function SkillMatrix({ searchParams }: Pick<PageProps<"/skills">, "searchParams">) {
+async function Skills({ searchParams }: Pick<PageProps<"/skills">, "searchParams">) {
   const role = parseRole((await searchParams).role);
-  const rows = buildSkillMatrix(await getProjects(), role);
+  const [projects, experiences, credentials] = await Promise.all([
+    getProjects(),
+    getExperiences(),
+    getCredentials(),
+  ]);
+  const matrix = buildEvidenceMatrix({ projects, experiences, credentials, role });
 
   return (
-    <>
-      <SiteNav path="/skills" role={role} />
-      <main className="py-10">
+    <div className="flex flex-col gap-10 py-10">
+      <header>
         <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
           Skills and evidence
         </h1>
         <p className="mt-3 max-w-[68ch]">
-          Each technology is listed with the projects that use it. In a group project, the
-          stack belongs to the whole team; the project page says which part was mine.
+          Each technology sits next to the projects, work and courses that show it. In a
+          group project the stack belongs to the whole team; the project page says which
+          part was mine.
         </p>
-        {role && (
-          <p className="mt-2">
-            <span className="highlight">Highlighted</span> technologies appear in{" "}
-            {role.label} projects.
-          </p>
-        )}
+      </header>
 
-        {rows.length === 0 ? (
-          <p className="mt-8">No projects yet, so there is no skill evidence to show.</p>
-        ) : (
-          <table className="mt-8 w-full border-collapse text-left">
-            <thead>
-              <tr className="border-ink border-b-2">
-                <th scope="col" className="w-1/3 py-2 pr-4">
-                  Technology
-                </th>
-                <th scope="col" className="py-2">
-                  Evidence
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr
-                  key={row.skill}
-                  data-match={row.matchesRole}
-                  className="border-rule border-b align-top"
-                >
-                  <th scope="row" className="py-3 pr-4 font-semibold">
-                    <span className={row.matchesRole ? "highlight" : undefined}>
-                      {row.skill}
-                    </span>
-                  </th>
-                  <td className="py-3">
-                    <ul className="flex flex-col gap-2">
-                      {row.evidence.map((item) => {
-                        const href = withRole(`/projects/${item.slug}`, role);
-                        return (
-                          <li key={item.slug} className="flex flex-wrap gap-x-4">
-                            <span>
-                              <Link href={href} className="text-link font-semibold">
-                                {item.title}
-                              </Link>
-                              {item.isGroup && (
-                                <span className="text-muted"> (group project)</span>
-                              )}
-                            </span>
-                            {item.repoUrl && (
-                              <a
-                                href={item.repoUrl}
-                                aria-label={`Source code of ${item.title}`}
-                                className="text-link"
-                              >
-                                Code
-                              </a>
-                            )}
-                            {item.liveUrl && (
-                              <a
-                                href={item.liveUrl}
-                                aria-label={`Live site of ${item.title}`}
-                                className="text-link"
-                              >
-                                Live
-                              </a>
-                            )}
-                            {item.hasDiagram && (
-                              <Link
-                                href={`${href}#architecture`}
-                                aria-label={`Architecture diagram of ${item.title}`}
-                                className="text-link"
-                              >
-                                Diagram
-                              </Link>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </main>
-    </>
+      <RoleConsole path="/skills" role={role} />
+
+      <section aria-labelledby="matrix-heading">
+        <h2
+          id="matrix-heading"
+          className="font-display text-2xl font-bold tracking-tight"
+        >
+          {matrix.rows.length} skills
+        </h2>
+        <div className="mt-4">
+          <EvidenceMatrixTable matrix={matrix} />
+        </div>
+      </section>
+    </div>
   );
 }
