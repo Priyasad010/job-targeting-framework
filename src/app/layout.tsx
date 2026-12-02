@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
@@ -59,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="text-muted mx-auto flex max-w-6xl flex-wrap gap-x-8 gap-y-2 px-5 py-6 text-base sm:px-8">
             <p>
               Built with Next.js, Prisma and pgvector. Every number comes from the
-              database.
+              database. Visits are counted without cookies.
             </p>
             <a
               href="https://github.com/Priyasad010/job-targeting-framework"
@@ -72,6 +73,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </a>
           </div>
         </footer>
+        {/* Only on Vercel: elsewhere the script would 404 and log a console error. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

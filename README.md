@@ -87,6 +87,17 @@ npm run build && npm run test:e2e # browser tests, needs the seeded database
 The browser tests expect the records in `prisma/seed.ts`. Update them when the data
 changes.
 
+### Lighthouse and analytics
+
+CI also runs Lighthouse (`lighthouserc.json`, three runs per page, reports kept as a build
+artifact). Accessibility, best practices and SEO must stay at 90 or more (95 for
+accessibility); performance only warns below 60 because it varies a lot between machines.
+Run it locally with `npm run build` and then `npx lhci autorun` (set `CHROME_PATH` if Chrome
+is not found).
+
+On Vercel the page includes Vercel Web Analytics (page views, no cookies). It is not loaded
+anywhere else. Turn it on once in the Vercel project under **Analytics**.
+
 ## Scripts
 
 | Command             | Purpose                               |
