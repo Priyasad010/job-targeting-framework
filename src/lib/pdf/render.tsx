@@ -5,7 +5,7 @@ import { renderToBuffer } from "@react-pdf/renderer";
 import { CoverLetterDocument, CvDocument } from "@/components/pdf/documents";
 
 import { getPrisma } from "../prisma";
-import { getProfile } from "../data";
+import { getEducation, getProfile } from "../data";
 import { listKnownSkills } from "../retrieval";
 import { externalUrl } from "../links";
 import {
@@ -51,18 +51,26 @@ async function assemble(subject: PdfSubject) {
 
   // Records are read again now, so the PDF reflects what the database says today.
   const ids = subject.payload.recordIds;
-  const [projects, credentials, experiences, knownSkills, profile] = await Promise.all([
-    prisma.project.findMany({ where: { id: { in: ids } } }),
-    prisma.credential.findMany({ where: { id: { in: ids } } }),
-    prisma.experience.findMany({ where: { id: { in: ids } } }),
-    listKnownSkills(),
-    getProfile(),
-  ]);
+  const [projects, credentials, experiences, knownSkills, profile, education] =
+    await Promise.all([
+      prisma.project.findMany({ where: { id: { in: ids } } }),
+      prisma.credential.findMany({ where: { id: { in: ids } } }),
+      prisma.experience.findMany({ where: { id: { in: ids } } }),
+      listKnownSkills(),
+      getProfile(),
+      getEducation(),
+    ]);
 
   const source: PdfSource = {
     payload: subject.payload,
     knownSkills,
     jobDescription: subject.jobDescription,
+    education: education.map(({ degree, institution, period, details }) => ({
+      degree,
+      institution,
+      period,
+      details,
+    })),
     records: [
       ...projects.map(projectToEvidence),
       ...experiences.map(experienceToEvidence),

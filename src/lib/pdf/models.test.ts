@@ -133,3 +133,18 @@ describe("contactLines", () => {
     ).not.toContain(undefined);
   });
 });
+
+describe("education on the CV", () => {
+  it("comes from the records and is not touched by the model's claims", () => {
+    const education = [
+      {
+        degree: "BSc",
+        institution: "Uni",
+        period: "2022 - 2027",
+        details: ["Faculty of X."],
+      },
+    ];
+    expect(buildCvModel({ ...source(), education }).education).toEqual(education);
+    expect(buildCvModel(source()).education).toEqual([]);
+  });
+});

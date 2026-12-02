@@ -26,6 +26,7 @@ const profiles: Seeded<Prisma.ProfileCreateInput>[] = [
     githubUrl: "https://github.com/Priyasad010",
     linkedinUrl: "https://www.linkedin.com/in/lasitha-priyasad-3184732ab",
     location: "Bibile, Sri Lanka",
+    photoUrl: "/images/profile.webp",
   },
 ];
 
@@ -240,6 +241,28 @@ const experiences: Seeded<Prisma.ExperienceCreateInput>[] = [
   },
 ];
 
+// Taken from the public portfolio. Remove an entry here if you do not want it shown.
+const education: Seeded<Prisma.EducationCreateInput>[] = [
+  {
+    id: "education-bsc-iit",
+    degree: "BSc in Industrial Information Technology",
+    institution: "Uva Wellassa University of Sri Lanka",
+    period: "2022 - 2027 (Expected)",
+    details: [
+      "Faculty of Applied Sciences, Department of Computer Science and Informatics.",
+    ],
+    roleTags: [],
+  },
+  {
+    id: "education-advanced-level",
+    degree: "Advanced Level, Arts stream",
+    institution: "Sri Lanka",
+    period: "2019 - 2020",
+    details: [],
+    roleTags: [],
+  },
+];
+
 /** Matches placeholder rows that were removed from the lists above. */
 function stalePlaceholders(records: { id: string }[]) {
   return {
@@ -261,6 +284,7 @@ async function main() {
       prisma.project.deleteMany({ where: stalePlaceholders(projects) }),
       prisma.credential.deleteMany({ where: stalePlaceholders(credentials) }),
       prisma.experience.deleteMany({ where: stalePlaceholders(experiences) }),
+      prisma.education.deleteMany({ where: stalePlaceholders(education) }),
       ...profiles.map((data) =>
         prisma.profile.upsert({ where: { id: data.id }, create: data, update: data }),
       ),
@@ -273,6 +297,9 @@ async function main() {
       ...experiences.map((data) =>
         prisma.experience.upsert({ where: { id: data.id }, create: data, update: data }),
       ),
+      ...education.map((data) =>
+        prisma.education.upsert({ where: { id: data.id }, create: data, update: data }),
+      ),
     ]);
 
     // Verification query.
@@ -281,6 +308,7 @@ async function main() {
       projects: await prisma.project.count(),
       credentials: await prisma.credential.count(),
       experiences: await prisma.experience.count(),
+      education: await prisma.education.count(),
     });
   } finally {
     await prisma.$disconnect();

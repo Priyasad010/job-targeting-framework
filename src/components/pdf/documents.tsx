@@ -82,6 +82,23 @@ export function CvDocument({ header, cv }: { header: Header; cv: CvModel }) {
           </View>
         ) : null}
 
+        {cv.education.length > 0 ? (
+          <View style={styles.section}>
+            <Heading>Education</Heading>
+            {cv.education.map((item) => (
+              <View key={item.degree} style={styles.entry} wrap={false}>
+                <Text style={styles.entryTitle}>{item.degree}</Text>
+                <Text style={styles.entryMeta}>
+                  {item.institution}, {item.period}
+                </Text>
+                {item.details.map((detail) => (
+                  <Text key={detail}>{detail}</Text>
+                ))}
+              </View>
+            ))}
+          </View>
+        ) : null}
+
         {cv.skills.length > 0 ? (
           <View style={styles.section}>
             <Heading>Skills</Heading>

@@ -12,6 +12,8 @@ export type PdfSource = {
   knownSkills: string[];
   /** The job description, used to pick the skills that matter for this role. */
   jobDescription?: string;
+  /** Education comes straight from the records. The model never writes it. */
+  education?: EducationLine[];
 };
 
 function groundedClaims(source: PdfSource, claims: Claim[]): Claim[] {
@@ -26,7 +28,15 @@ export type CvEntry = {
   bullets: string[];
 };
 
+export type EducationLine = {
+  degree: string;
+  institution: string;
+  period: string;
+  details: string[];
+};
+
 export type CvModel = {
+  education: EducationLine[];
   summary: string | null;
   entries: CvEntry[];
   skills: string[];
@@ -112,7 +122,13 @@ export function buildCvModel(source: PdfSource): CvModel {
       date: record.period ? monthYear(record.period) : "",
     }));
 
-  return { summary: summaryClaim?.text ?? null, entries, skills, certificates };
+  return {
+    summary: summaryClaim?.text ?? null,
+    entries,
+    skills,
+    certificates,
+    education: source.education ?? [],
+  };
 }
 
 export type CoverLetterModel = { paragraphs: string[] };

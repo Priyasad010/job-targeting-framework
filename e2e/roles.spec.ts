@@ -7,6 +7,11 @@ import { expect, test, type Page } from "@playwright/test";
 const projectTitles = (page: Page, section: string) =>
   page.getByRole("region", { name: section }).getByRole("heading", { level: 3 });
 
+const roleLink = (page: Page, name: string) =>
+  page
+    .getByRole("navigation", { name: "Target role" })
+    .getByRole("link", { name, exact: true });
+
 test("home page without a role lists every project", async ({ page }) => {
   await page.goto("/");
   await expect(projectTitles(page, "Projects")).toHaveText([
@@ -14,40 +19,41 @@ test("home page without a role lists every project", async ({ page }) => {
     "RideProfit",
     "Smart Class Management System",
   ]);
-  await expect(page.getByText("Focus:")).toHaveCount(0);
+  await expect(page.getByText(/Showing work for/)).toHaveCount(0);
 });
 
 test("a role moves matching projects to the top", async ({ page }) => {
   await page.goto("/?role=devops");
-  await expect(page.getByText("Focus: Cloud and DevOps")).toBeVisible();
+  await expect(page.getByText(/Showing work for Cloud and DevOps/)).toBeVisible();
+  await expect(roleLink(page, "devops")).toHaveAttribute("aria-current", "true");
   await expect(projectTitles(page, "Cloud and DevOps projects")).toHaveText(["Osuthuru"]);
   await expect(projectTitles(page, "Other work")).toHaveText([
     "RideProfit",
     "Smart Class Management System",
   ]);
-  await expect(projectTitles(page, "Certificates").first()).toHaveText(
-    "Introduction to the Basics of Azure Services",
-  );
+  await expect(page.getByText("Fits Cloud and DevOps")).toBeVisible();
 });
 
 test("an unknown role shows the default view", async ({ page }) => {
   await page.goto("/?role=astronaut");
   await expect(projectTitles(page, "Projects")).toHaveCount(3);
-  await expect(page.getByText("Focus:")).toHaveCount(0);
+  await expect(page.getByText(/Showing work for/)).toHaveCount(0);
+  await expect(roleLink(page, "any")).toHaveAttribute("aria-current", "true");
 });
 
 test("the role stays selected across routes", async ({ page }) => {
   await page.goto("/");
-  await page
-    .getByRole("navigation", { name: "Target role" })
-    .getByRole("link", { name: "Backend" })
-    .click();
+  await roleLink(page, "backend").click();
   await expect(page).toHaveURL("/?role=backend");
 
-  await page.getByRole("link", { name: "Skills and evidence" }).click();
+  const pages = page.getByRole("navigation", { name: "Pages" });
+  await pages.getByRole("link", { name: "Skills" }).click();
   await expect(page).toHaveURL("/skills?role=backend");
 
-  await page.getByRole("link", { name: "RideProfit" }).first().click();
+  await page
+    .getByRole("columnheader", { name: /RideProfit/ })
+    .getByRole("link")
+    .click();
   await expect(page).toHaveURL("/projects/rideprofit?role=backend");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("RideProfit");
 
@@ -55,23 +61,29 @@ test("the role stays selected across routes", async ({ page }) => {
   await expect(page).toHaveURL("/?role=backend");
 });
 
-test("skills used by the role come first and link to evidence", async ({ page }) => {
+test("the evidence matrix puts role-matching work first and says what proves each skill", async ({
+  page,
+}) => {
   await page.goto("/skills?role=devops");
-  const rows = page.getByRole("table").locator("tbody tr");
-  await expect(rows.first()).toHaveAttribute("data-match", "true");
+  const table = page.getByRole("table");
 
-  const flags = await rows.evaluateAll((items) =>
-    items.map((item) => item.getAttribute("data-match")),
-  );
-  expect(flags.lastIndexOf("true")).toBeLessThan(flags.indexOf("false"));
+  // Osuthuru is the devops project, so it is the first project column and is marked.
+  const first = table.getByRole("columnheader").nth(1);
+  await expect(first).toContainText("Osuthuru");
+  await expect(first.locator(".highlight")).toHaveCount(1);
 
   const docker = page.getByRole("row", { name: /^Docker/ });
-  await expect(
-    docker.getByRole("link", { name: "Live site of Osuthuru" }),
-  ).toHaveAttribute("href", "https://osuthuru.alwaysdata.net");
+  await expect(docker).toContainText("built in a project, Osuthuru");
+
+  // The internship names PHP in its own text, so it counts as work that used PHP.
+  await expect(page.getByRole("row", { name: /^PHP PHP:/ })).toContainText(
+    "used at work",
+  );
 });
 
-test("a project page shows its diagrams", async ({ page }) => {
+test("a project page shows its diagrams and the writer's own part of group work", async ({
+  page,
+}) => {
   await page.goto("/projects/smart-class");
   const diagrams = page.getByRole("img", { name: /architecture diagram/ });
   await expect(diagrams).toHaveCount(2);
@@ -80,6 +92,10 @@ test("a project page shows its diagrams", async ({ page }) => {
     await expect(diagram).not.toHaveJSProperty("naturalWidth", 0);
   }
   await expect(page.getByText("Group project", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "My part" })).toBeVisible();
+
+  await page.goto("/projects/osuthuru");
+  await expect(page.getByRole("heading", { name: "My part" })).toHaveCount(0);
 });
 
 test("an unknown project shows the not-found message", async ({ page }) => {
@@ -96,7 +112,10 @@ test("the public job matcher demo shows a labelled example and serves PDFs", asy
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Job matcher demo" }).click();
+  await page
+    .getByRole("navigation", { name: "Pages" })
+    .getByRole("link", { name: "Matcher demo" })
+    .click();
   await expect(page).toHaveURL("/demo");
 
   await expect(
@@ -116,15 +135,12 @@ test("the public job matcher demo shows a labelled example and serves PDFs", asy
   }
 });
 
-test("the footer shows the live site status from /api/health", async ({ page }) => {
+test("the top bar shows the live site status from /api/health", async ({ page }) => {
   await page.goto("/");
-  const status = page.getByRole("status").filter({ hasText: "Site status" });
-  await expect(status).toContainText("Site status: Operational");
-  await expect(status).toContainText("Database answered in");
-  await expect(status.getByRole("link", { name: "Raw status" })).toHaveAttribute(
-    "href",
-    "/api/health",
-  );
+  const status = page.getByRole("banner").getByRole("status");
+  await expect(status).toContainText("Operational");
+  await expect(status).toContainText(/\d+ ms/);
+  await expect(status).toHaveAttribute("href", "/api/health");
 });
 
 test("a shared link has a preview image, and search engines skip the matcher", async ({

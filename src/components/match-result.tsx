@@ -34,7 +34,7 @@ export function MatchResult({
   notice,
 }: MatchResultProps) {
   return (
-    <main className="py-10">
+    <div className="py-10">
       <Link href={backHref} className="text-link">
         {backLabel}
       </Link>
@@ -104,7 +104,7 @@ export function MatchResult({
           </ul>
         </details>
       )}
-    </main>
+    </div>
   );
 }
 
@@ -144,49 +144,51 @@ function Requirements({ payload }: { payload: TailoredPayload }) {
       <h2 id="requirements-heading" className="font-display text-3xl font-bold">
         What the job asks for
       </h2>
-      <table className="mt-4 w-full border-collapse text-left">
-        <thead>
-          <tr className="border-ink border-b-2">
-            <th scope="col" className="py-2 pr-4">
-              Requirement
-            </th>
-            <th scope="col" className="py-2 pr-4">
-              Status
-            </th>
-            <th scope="col" className="py-2">
-              Evidence
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {payload.requirements.map((requirement) => (
-            <tr key={requirement.text} className="border-rule border-b align-top">
-              <td className="py-3 pr-4">
-                {requirement.text}
-                {requirement.importance === "must" && requirement.kind !== "soft" && (
-                  <span className="text-muted"> (must have)</span>
-                )}
-              </td>
-              <td className="py-3 pr-4 font-semibold">
-                {requirement.kind === "soft" ? (
-                  <span className="text-muted font-normal">Not scored</span>
-                ) : (
-                  <span
-                    className={requirement.status === "met" ? "highlight" : undefined}
-                  >
-                    {STATUS[requirement.status]}
-                  </span>
-                )}
-              </td>
-              <td className="py-3">
-                <span className="flex flex-wrap gap-x-3">
-                  {requirement.evidenceIds.map((id) => sourceLabel(payload, id))}
-                </span>
-              </td>
+      <div className="panel mt-4 overflow-x-auto">
+        <table className="w-full border-collapse text-left">
+          <thead>
+            <tr className="border-ink border-b-2">
+              <th scope="col" className="py-2 pr-4">
+                Requirement
+              </th>
+              <th scope="col" className="py-2 pr-4">
+                Status
+              </th>
+              <th scope="col" className="py-2">
+                Evidence
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {payload.requirements.map((requirement) => (
+              <tr key={requirement.text} className="border-rule border-b align-top">
+                <td className="py-3 pr-4">
+                  {requirement.text}
+                  {requirement.importance === "must" && requirement.kind !== "soft" && (
+                    <span className="text-muted"> (must have)</span>
+                  )}
+                </td>
+                <td className="py-3 pr-4 font-semibold">
+                  {requirement.kind === "soft" ? (
+                    <span className="text-muted font-normal">Not scored</span>
+                  ) : (
+                    <span
+                      className={requirement.status === "met" ? "highlight" : undefined}
+                    >
+                      {STATUS[requirement.status]}
+                    </span>
+                  )}
+                </td>
+                <td className="py-3">
+                  <span className="flex flex-wrap gap-x-3">
+                    {requirement.evidenceIds.map((id) => sourceLabel(payload, id))}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p className="text-muted mt-3 max-w-[68ch]">
         Requirements about language, teamwork or working style cannot be checked against
         records, so they are not scored. A certificate on its own counts as partly met.

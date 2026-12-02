@@ -25,14 +25,20 @@ Portfolio content lives in `prisma/seed.ts`. Edit it, then run `npm run db:seed`
 
 ## Pages
 
-| Route              | Shows                                           |
-| ------------------ | ----------------------------------------------- |
-| `/`                | Profile, projects, experience and certificates  |
-| `/skills`          | Each technology with the projects that prove it |
-| `/projects/[slug]` | Project details and architecture diagrams       |
+| Route              | Shows                                                                       |
+| ------------------ | --------------------------------------------------------------------------- |
+| `/`                | Profile, proof numbers, role picker, evidence matrix, projects and timeline |
+| `/skills`          | The full evidence matrix: each skill against what proves it                 |
+| `/projects/[slug]` | Project details and architecture diagrams                                   |
+| `/cv`              | A printable CV built from the records (no email or phone)                   |
+| `/demo`            | A saved example of the job matcher                                          |
 
 Add `?role=devops`, `?role=backend` or `?role=full-stack` to move matching work to the
 top.
+
+The interface has a dark theme by default and a light one (the button in the top bar). Press
+`Ctrl+K` (or `/`) to jump to any page, role or project. The theme colours are checked for
+WCAG contrast by a unit test, and every page is scanned with axe in both themes.
 
 ## Job matcher
 

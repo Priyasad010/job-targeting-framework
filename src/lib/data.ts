@@ -24,6 +24,10 @@ export function getExperiences() {
   });
 }
 
+export function getEducation() {
+  return getPrisma().education.findMany({ where: real, orderBy: { period: "desc" } });
+}
+
 export function getCredentials() {
   return getPrisma().credential.findMany({
     where: real,
