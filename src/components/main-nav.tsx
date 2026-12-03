@@ -10,6 +10,7 @@ const ITEMS = [
   { href: "/", label: "Work", keepRole: true },
   { href: "/skills", label: "Skills", keepRole: true },
   { href: "/cv", label: "CV", keepRole: true },
+  { href: "/ask", label: "Ask", keepRole: false },
   { href: "/demo", label: "Matcher demo", keepRole: false },
 ] as const;
 

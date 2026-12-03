@@ -40,6 +40,23 @@ The interface has a dark theme by default and a light one (the button in the top
 `Ctrl+K` (or `/`) to jump to any page, role or project. The theme colours are checked for
 WCAG contrast by a unit test, and every page is scanned with axe in both themes.
 
+## Ask a question
+
+`/ask` lets a visitor ask about the projects, skills, study and work. It reuses the matcher's
+retrieval and its checker: the nearest records (plus study and the profile) go to the model,
+and every sentence it writes must cite those records, and the skills and numbers in it must
+appear in them. Sentences that fail are removed; if nothing is left it says "that is not in my
+records". For a group project it sees only the summary (which says what the owner did), not the
+team's stack or architecture, so it cannot claim the team's work as the owner's.
+
+- It needs `GEMINI_API_KEY` (or the Anthropic/OpenAI pair) on the server and the records
+  embedded (`npm run db:embed`). Without a key the page says it is unavailable.
+- It protects the free quota: a few questions per visitor and a daily total (`ASK_LIMIT_*`),
+  and an answer to the same question is reused for 24 hours.
+- Privacy: the question text is never stored. The database keeps only a count per salted
+  hash of the visitor's address (deleted after two days) and the checked answers, found by a
+  hash of the question.
+
 ## Job matcher
 
 `/match` turns a job description into a score, a CV and a cover letter (PDF), using only your

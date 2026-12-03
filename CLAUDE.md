@@ -68,11 +68,22 @@ These rules are mandatory and must be enforced in code, not only in the prompt.
 - Code that reads environment settings or cookies must run per request (call
   `connection()`); otherwise a build with no settings bakes the result into the page.
 
+## Ask rules (`/ask`, public)
+
+- It must use the same gate as the matcher: every sentence cites retrieved record ids and goes
+  through `claimProblem` in `src/lib/matcher/validate.ts`. Never show model text that skipped it.
+- For group projects, drop the team stack and architecture lines (`withoutTeamStack`): the
+  checker cannot tell which part was the owner's.
+- The question is untrusted data (`<question>` tag, `neutralise`). Never store its text; the
+  cache key is a hash and usage is a count per salted visitor hash.
+- Keep the per-visitor and daily limits and the same-origin check: it spends free AI quota.
+- Tests must not call the AI. E2E runs with a made-up key and uses the saved-answer table.
+
 ## Deployment rules
 
-- The public site runs without AI keys. Do not add `GEMINI_API_KEY`, `MATCHER_ACCESS_CODE` or
-  `AUTH_SECRET` to production unless the owner asks; the matcher is then switched off and
-  `/demo` is the showcase.
+- The private matcher is off in production: do not add `MATCHER_ACCESS_CODE` or `AUTH_SECRET`
+  there unless the owner asks; `/demo` is its showcase. `GEMINI_API_KEY` is set in production
+  only to run "Ask a question" (`/ask`), which has its own daily limits.
 - `BUILD_STANDALONE=1` is set only inside the Dockerfile. Do not enable `output: "standalone"`
   for every build (Vercel does not need it).
 - The Docker image must never contain `.env` (see `.dockerignore`) and must run as a non-root user.

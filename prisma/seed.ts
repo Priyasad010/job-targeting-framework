@@ -280,6 +280,8 @@ async function main() {
 
   try {
     await prisma.$transaction([
+      // Saved answers may describe records that just changed, so they start again.
+      prisma.askCache.deleteMany(),
       prisma.profile.deleteMany({ where: stalePlaceholders(profiles) }),
       prisma.project.deleteMany({ where: stalePlaceholders(projects) }),
       prisma.credential.deleteMany({ where: stalePlaceholders(credentials) }),

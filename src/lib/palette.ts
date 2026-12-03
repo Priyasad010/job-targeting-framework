@@ -48,6 +48,12 @@ export function buildItems(input: {
     },
     { id: "page-cv", label: "CV", href: withRole("/cv", role), keywords: "resume print" },
     {
+      id: "page-ask",
+      label: "Ask a question",
+      href: "/ask",
+      keywords: "chat answer records",
+    },
+    {
       id: "page-demo",
       label: "Matcher demo",
       href: "/demo",

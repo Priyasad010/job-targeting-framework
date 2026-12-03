@@ -31,13 +31,13 @@ function numbersIn(text: string): string[] {
  */
 export function claimProblem(
   claim: Claim,
-  byId: Map<string, EvidenceRecord>,
+  byId: Map<string, Pick<EvidenceRecord, "facts">>,
   knownSkills: string[],
 ): string | null {
   if (claim.text.trim() === "") return "empty text";
   if (claim.sourceIds.length === 0) return "cites no record";
 
-  const cited: EvidenceRecord[] = [];
+  const cited: Pick<EvidenceRecord, "facts">[] = [];
   for (const id of claim.sourceIds) {
     const record = byId.get(id);
     if (!record) return `cites unknown record "${id}"`;

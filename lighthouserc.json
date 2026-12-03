@@ -9,6 +9,7 @@
         "http://localhost:3200/skills",
         "http://localhost:3200/cv",
         "http://localhost:3200/demo",
+        "http://localhost:3200/ask",
         "http://localhost:3200/projects/osuthuru"
       ],
       "numberOfRuns": 3,

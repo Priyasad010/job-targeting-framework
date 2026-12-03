@@ -7,22 +7,31 @@ import { matcherModels } from "../ai-config";
 import { UserFacingError } from "./errors";
 import { MatchOutputSchema, type MatchOutput } from "./schema";
 
-/** The output schema as plain JSON Schema, which is what Gemini's structured output takes. */
+/** A schema as plain JSON Schema, which is what Gemini's structured output takes. */
+export function jsonSchemaOf(schema: z.ZodType): Record<string, unknown> {
+  const plain: Record<string, unknown> = { ...z.toJSONSchema(schema) };
+  delete plain.$schema;
+  return plain;
+}
+
+/** The matcher's output schema as plain JSON Schema. */
 export function matchJsonSchema(): Record<string, unknown> {
-  const schema: Record<string, unknown> = { ...z.toJSONSchema(MatchOutputSchema) };
-  delete schema.$schema;
-  return schema;
+  return jsonSchemaOf(MatchOutputSchema);
 }
 
 /** Reads the model's JSON text. Returns null unless it matches the schema exactly. */
-export function parseModelJson(text: string | undefined): MatchOutput | null {
+export function parseJson<T>(schema: z.ZodType<T>, text: string | undefined): T | null {
   if (!text) return null;
   try {
-    const parsed = MatchOutputSchema.safeParse(JSON.parse(text));
+    const parsed = schema.safeParse(JSON.parse(text));
     return parsed.success ? parsed.data : null;
   } catch {
     return null;
   }
+}
+
+export function parseModelJson(text: string | undefined): MatchOutput | null {
+  return parseJson(MatchOutputSchema, text);
 }
 
 /**
@@ -94,10 +103,12 @@ function explain(error: unknown): Error {
 
 let client: GoogleGenAI | undefined;
 
-async function generateWith(
+async function generateWith<T>(
   model: string,
   prompt: { system: string; user: string },
-): Promise<MatchOutput> {
+  schema: z.ZodType<T>,
+  maxOutputTokens: number,
+): Promise<T> {
   // One retry: free-tier models sometimes return JSON that does not match the schema.
   for (let attempt = 1; attempt <= 2; attempt++) {
     let response;
@@ -108,8 +119,8 @@ async function generateWith(
         config: {
           systemInstruction: prompt.system,
           responseMimeType: "application/json",
-          responseJsonSchema: matchJsonSchema(),
-          maxOutputTokens: 8192,
+          responseJsonSchema: jsonSchemaOf(schema),
+          maxOutputTokens,
           temperature: 0.2,
         },
       });
@@ -118,21 +129,17 @@ async function generateWith(
     }
 
     if (response.promptFeedback?.blockReason) {
-      throw new UserFacingError(
-        "The model declined this request. Try a different job description.",
-      );
+      throw new UserFacingError("The model declined this request. Try rephrasing it.");
     }
     const finish = response.candidates?.[0]?.finishReason;
     if (finish === FinishReason.SAFETY || finish === FinishReason.PROHIBITED_CONTENT) {
-      throw new UserFacingError(
-        "The model declined this request. Try a different job description.",
-      );
+      throw new UserFacingError("The model declined this request. Try rephrasing it.");
     }
     if (finish === FinishReason.MAX_TOKENS) {
-      throw new UserFacingError("The answer was cut off. Try a shorter job description.");
+      throw new UserFacingError("The answer was cut off. Try a shorter request.");
     }
 
-    const parsed = parseModelJson(response.text);
+    const parsed = parseJson(schema, response.text);
     if (parsed) return parsed;
   }
 
@@ -140,21 +147,29 @@ async function generateWith(
 }
 
 /**
- * Asks Gemini for the tailored content as JSON that must match MatchOutputSchema.
- * Free models are often overloaded, so when one cannot answer the next one is tried,
- * and the model that really answered is returned.
+ * Asks Gemini for JSON that must match `schema`. Free models are often overloaded, so when
+ * one cannot answer the next one is tried, and the model that really answered is returned.
  */
-export async function generateWithGemini(prompt: {
-  system: string;
-  user: string;
-}): Promise<{ output: MatchOutput; model: string }> {
+export async function generateJsonWithGemini<T>(
+  prompt: { system: string; user: string },
+  schema: z.ZodType<T>,
+  maxOutputTokens = 8192,
+): Promise<{ output: T; model: string }> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new UserFacingError("GEMINI_API_KEY is not set");
   // A short timeout per model, so a stuck model hands over to the next one quickly.
   client ??= new GoogleGenAI({ apiKey, httpOptions: { timeout: 60_000 } });
 
   const { result, model } = await tryModels(matcherModels("gemini"), (name) =>
-    generateWith(name, prompt),
+    generateWith(name, prompt, schema, maxOutputTokens),
   );
   return { output: result, model };
+}
+
+/** The job matcher's call: the tailored content, as MatchOutputSchema. */
+export function generateWithGemini(prompt: {
+  system: string;
+  user: string;
+}): Promise<{ output: MatchOutput; model: string }> {
+  return generateJsonWithGemini(prompt, MatchOutputSchema, 8192);
 }

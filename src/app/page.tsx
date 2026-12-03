@@ -187,13 +187,17 @@ async function Portfolio({ searchParams }: Pick<PageProps<"/">, "searchParams">)
 
       <section aria-labelledby="next-heading" className="panel p-6 sm:p-8">
         <h2 id="next-heading" className="font-display text-2xl font-bold tracking-tight">
-          See how a job description becomes a CV
+          Ask a question, or see how a job description becomes a CV
         </h2>
         <p className="mt-2 max-w-[68ch]">
-          The matcher reads a job description, finds the records that fit, and writes a CV
-          and cover letter that only use them. The demo shows a real run.
+          Ask about my work and every answer cites the records behind it. The matcher
+          reads a job description, finds the records that fit, and writes a CV and cover
+          letter that only use them. The demo shows a real run.
         </p>
         <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
+          <Link href="/ask" className="text-link">
+            Ask a question
+          </Link>
           <Link href="/demo" className="text-link">
             Open the matcher demo
           </Link>

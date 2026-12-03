@@ -17,6 +17,9 @@ export default defineConfig({
     env: {
       MATCHER_ACCESS_CODE: "test-access-code-1234",
       AUTH_SECRET: "test-secret-with-enough-length",
+      // A made-up key switches "Ask" on without any way to reach the AI service.
+      GEMINI_API_KEY: "test-key-not-a-real-key",
+      ASK_ENABLED: "true",
     },
   },
 });
