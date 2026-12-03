@@ -84,3 +84,23 @@ model JobMatchLog {
   tailoredPayload Json
   createdAt       DateTime @default(now())
 }
+
+// How many "Ask my portfolio" questions each visitor (a salted hash, never the address)
+// and the whole site have asked today. Old rows are deleted.
+model AskUsage {
+  id      String @id @default(cuid())
+  day     String
+  keyHash String
+  count   Int    @default(0)
+
+  @@unique([day, keyHash])
+}
+
+// Answers that were already checked, found by a hash of the normalised question.
+// The question text itself is never stored.
+model AskCache {
+  id           String   @id @default(cuid())
+  questionHash String   @unique
+  answer       Json
+  createdAt    DateTime @default(now())
+}
