@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { PageSkeleton } from "@/components/skeletons";
 import { getProject } from "@/lib/data";
 import { diagramPaths, externalUrl } from "@/lib/links";
 import { isGroupProject, parseMetrics } from "@/lib/metrics";
@@ -15,13 +16,7 @@ type Props = PageProps<"/projects/[slug]">;
 
 export default function ProjectPage(props: Props) {
   return (
-    <Suspense
-      fallback={
-        <p role="status" className="text-muted py-16">
-          Loading project
-        </p>
-      }
-    >
+    <Suspense fallback={<PageSkeleton label="Loading project" />}>
       <Project {...props} />
     </Suspense>
   );

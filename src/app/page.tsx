@@ -3,8 +3,10 @@ import { Suspense } from "react";
 
 import { EvidenceMatrixTable } from "@/components/evidence-matrix";
 import { ProjectCard } from "@/components/project-card";
+import { ProfileWindow } from "@/components/profile-window";
 import { ProofPanel } from "@/components/proof-panel";
 import { RoleConsole } from "@/components/role-console";
+import { HomeSkeleton } from "@/components/skeletons";
 import { Timeline } from "@/components/timeline";
 import {
   getCredentials,
@@ -21,13 +23,7 @@ import { buildTimeline } from "@/lib/timeline";
 
 export default function HomePage({ searchParams }: PageProps<"/">) {
   return (
-    <Suspense
-      fallback={
-        <p role="status" className="text-muted py-16">
-          Loading portfolio
-        </p>
-      }
-    >
+    <Suspense fallback={<HomeSkeleton />}>
       <Portfolio searchParams={searchParams} />
     </Suspense>
   );
@@ -54,32 +50,23 @@ async function Portfolio({ searchParams }: Pick<PageProps<"/">, "searchParams">)
   return (
     <div className="flex flex-col gap-16 py-10">
       {profile ? (
-        <section
-          aria-labelledby="intro-heading"
-          className="grid gap-8 lg:grid-cols-[1fr_21rem]"
-        >
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-            {profile.photoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- already a small WebP
-              <img
-                src={profile.photoUrl}
-                alt={`Portrait of ${profile.name}`}
-                width={144}
-                height={144}
-                fetchPriority="high"
-                className="border-line h-28 w-28 shrink-0 rounded-[10px] border object-cover sm:h-36 sm:w-36"
-              />
-            ) : null}
-            <div>
+        <>
+          <section
+            aria-labelledby="intro-heading"
+            className="grid items-start gap-12 lg:grid-cols-[1fr_26rem]"
+          >
+            <div className="lg:pt-6">
               <h1
                 id="intro-heading"
-                className="font-display text-5xl leading-none font-bold tracking-tight sm:text-7xl"
+                className="font-display text-6xl leading-[0.95] font-bold tracking-tight sm:text-8xl"
               >
                 {profile.name}
               </h1>
-              <p className="font-display mt-3 text-2xl">{profile.headline}</p>
-              <p className="mt-4 max-w-[62ch]">{profile.bio}</p>
-              <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
+              <p className="font-display text-signal mt-5 text-2xl sm:text-3xl">
+                {profile.headline}
+              </p>
+              <p className="mt-5 max-w-[62ch] text-lg">{profile.bio}</p>
+              <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
                 {profile.location ? (
                   <span className="text-muted font-normal">{profile.location}</span>
                 ) : null}
@@ -98,9 +85,16 @@ async function Portfolio({ searchParams }: Pick<PageProps<"/">, "searchParams">)
                 </Link>
               </p>
             </div>
-          </div>
+            {profile.photoUrl ? (
+              <ProfileWindow
+                name={profile.name}
+                photoUrl={profile.photoUrl}
+                skills={matrix.rows.slice(0, 3)}
+              />
+            ) : null}
+          </section>
           <ProofPanel stats={stats} />
-        </section>
+        </>
       ) : (
         <p>No profile yet. Add your records to prisma/seed.ts and run the seed.</p>
       )}

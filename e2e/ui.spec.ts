@@ -36,21 +36,22 @@ test("the theme switch changes the colours and remembers the choice", async ({
 }) => {
   await page.goto("/");
   const html = page.locator("html");
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  const dark = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-
-  await page.getByRole("button", { name: "Switch between dark and light theme" }).click();
+  // Light is the first theme a visitor sees.
   await expect(html).toHaveAttribute("data-theme", "light");
   const light = await page.evaluate(
     () => getComputedStyle(document.body).backgroundColor,
   );
-  expect(light).not.toBe(dark);
-
-  await page.reload();
-  await expect(html).toHaveAttribute("data-theme", "light");
 
   await page.getByRole("button", { name: "Switch between dark and light theme" }).click();
   await expect(html).toHaveAttribute("data-theme", "dark");
+  const dark = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(light).not.toBe(dark);
+
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+
+  await page.getByRole("button", { name: "Switch between dark and light theme" }).click();
+  await expect(html).toHaveAttribute("data-theme", "light");
 });
 
 test("Ctrl+K opens a quick search that jumps by keyboard", async ({ page }) => {

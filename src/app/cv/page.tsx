@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { PrintButton } from "@/components/print-button";
 import { RoleConsole } from "@/components/role-console";
+import { PageSkeleton } from "@/components/skeletons";
 import {
   getCredentials,
   getEducation,
@@ -22,13 +23,7 @@ export const metadata: Metadata = {
 
 export default function CvPage({ searchParams }: PageProps<"/cv">) {
   return (
-    <Suspense
-      fallback={
-        <p role="status" className="text-muted py-16">
-          Loading CV
-        </p>
-      }
-    >
+    <Suspense fallback={<PageSkeleton label="Loading CV" />}>
       <Cv searchParams={searchParams} />
     </Suspense>
   );

@@ -59,6 +59,19 @@ team's stack or architecture, so it cannot claim the team's work as the owner's.
   hash of the visitor's address (deleted after two days) and the checked answers, found by a
   hash of the question.
 
+## Speed
+
+- The portfolio reads in `src/lib/data.ts` are cached (`"use cache"`, the `portfolio` lifetime in
+  `next.config.ts`: browsers reuse a page for 5 minutes, the server refreshes it after an hour).
+  After `npm run db:seed` on the live database, new content appears within an hour or after the
+  next deploy. On Vercel the cache lives in each running function instance and is cleared on every
+  deploy.
+- `vercel.json` pins the functions to Singapore (`sin1`), next to the Neon database. If your
+  Neon project is in another region, change it to the nearest Vercel region.
+- Pages show a skeleton of their shape while their records load, and the top-bar links are
+  prefetched.
+- The first request after Neon's free database has slept can still take a few seconds.
+
 ## Quality checks
 
 `/quality` shows how the answer check is tested, from two sources:
