@@ -21,6 +21,7 @@
     "test:e2e": "playwright test",
     "db:embed": "tsx scripts/embed.ts",
     "ai:models": "tsx scripts/list-models.ts",
+    "eval": "tsx --conditions=react-server scripts/eval.ts && prettier --write src/lib/eval/report.json",
     "demo:export": "tsx scripts/export-demo.ts",
     "demo:list": "tsx scripts/list-matches.ts",
     "db:deploy": "prisma migrate deploy",

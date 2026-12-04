@@ -32,6 +32,8 @@ Portfolio content lives in `prisma/seed.ts`. Edit it, then run `npm run db:seed`
 | `/projects/[slug]` | Project details and architecture diagrams                                   |
 | `/cv`              | A printable CV built from the records (no email or phone)                   |
 | `/demo`            | A saved example of the job matcher                                          |
+| `/ask`             | Ask a question; answers cite the records                                    |
+| `/quality`         | How the answer check is tested, and where it falls short                    |
 
 Add `?role=devops`, `?role=backend` or `?role=full-stack` to move matching work to the
 top.
@@ -56,6 +58,25 @@ team's stack or architecture, so it cannot claim the team's work as the owner's.
 - Privacy: the question text is never stored. The database keeps only a count per salted
   hash of the visitor's address (deleted after two days) and the checked answers, found by a
   hash of the question.
+
+## Quality checks
+
+`/quality` shows how the answer check is tested, from two sources:
+
+- **Forged answers** (`src/lib/eval/cases.ts`): fake model answers with an unknown id, an
+  invented skill or number, the team's stack claimed as the owner's, and so on. Each goes
+  through the real `runAsk`. The page works the result out when it is built, and a unit test
+  fails if any forged sentence gets through.
+- **Real questions** (`npm run eval`): about 25 questions through the live pipeline (vector
+  search, Gemini, the check), graded by plain code against what each answer must or must not
+  contain. It needs the local database (seeded and embedded) and `GEMINI_API_KEY`, makes about
+  50 Gemini calls, and writes `src/lib/eval/report.json`. It does not touch the saved-answer
+  table or the usage counters. Read the printed answers before committing the file, and never
+  edit it by hand. After adding or changing a question, run it again: a test fails when the
+  report is out of date.
+
+The page also lists what the code check does not catch (such as an invented employer name),
+and a test keeps that list true.
 
 ## Job matcher
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
@@ -38,7 +39,10 @@ export default function AskPage() {
 
       <p className="text-muted max-w-[68ch] text-base">
         Each visitor can ask a few questions a day. Questions are not saved; only a count
-        is kept.
+        is kept.{" "}
+        <Link href="/quality" className="text-link">
+          See how the answers are checked.
+        </Link>
       </p>
     </div>
   );

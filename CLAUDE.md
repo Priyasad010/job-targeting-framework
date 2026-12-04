@@ -79,6 +79,16 @@ These rules are mandatory and must be enforced in code, not only in the prompt.
 - Keep the per-visitor and daily limits and the same-origin check: it spends free AI quota.
 - Tests must not call the AI. E2E runs with a made-up key and uses the saved-answer table.
 
+## Quality page rules (`/quality`, public)
+
+- `src/lib/eval/report.json` is written only by `npm run eval` from a real run. Never edit it by
+  hand, and never hide a failing case.
+- The eval must not read or write `AskCache` or `AskUsage`, and must not use any visitor's text.
+- Forged cases must stay rejected by `runAsk`. `knownLimits` lists what the check does not catch;
+  its test expects them to get through, so update the list if the check improves.
+- Changing `questionCases` needs a new `npm run eval` (a test fails when the report is stale).
+- The page makes no AI or database call.
+
 ## Deployment rules
 
 - The private matcher is off in production: do not add `MATCHER_ACCESS_CODE` or `AUTH_SECRET`
