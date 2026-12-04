@@ -17,15 +17,15 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "center",
         padding: "80px",
-        background: "#0B111A",
-        color: "#E4EAF2",
+        background: "#0E1218",
+        color: "#EAF0F5",
       }}
     >
       <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.05, display: "flex" }}>
         <span
           style={{
-            background: "#FFC84A",
-            color: "#1A1305",
+            background: "#C8F25B",
+            color: "#121A05",
             padding: "0 18px",
           }}
         >
@@ -35,7 +35,7 @@ export default function OpenGraphImage() {
       <div style={{ fontSize: 64, fontWeight: 700, marginTop: 28, lineHeight: 1.1 }}>
         Every skill linked to the project that proves it.
       </div>
-      <div style={{ fontSize: 34, marginTop: 36, color: "#9AA9BC" }}>
+      <div style={{ fontSize: 34, marginTop: 36, color: "#9AA8B8" }}>
         Projects, experience and certificates, matched to the role.
       </div>
     </div>,

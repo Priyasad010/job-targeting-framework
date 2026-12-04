@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { EvidenceMatrixTable } from "@/components/evidence-matrix";
 import { RoleConsole } from "@/components/role-console";
+import { PageSkeleton } from "@/components/skeletons";
 import { getCredentials, getExperiences, getProjects } from "@/lib/data";
 import { buildEvidenceMatrix } from "@/lib/matrix";
 import { parseRole } from "@/lib/roles";
@@ -14,13 +15,7 @@ export const metadata: Metadata = {
 
 export default function SkillsPage({ searchParams }: PageProps<"/skills">) {
   return (
-    <Suspense
-      fallback={
-        <p role="status" className="text-muted py-16">
-          Loading skills
-        </p>
-      }
-    >
+    <Suspense fallback={<PageSkeleton label="Loading skills" />}>
       <Skills searchParams={searchParams} />
     </Suspense>
   );

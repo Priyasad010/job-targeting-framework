@@ -1,6 +1,6 @@
 {
   "generatedOn": "2026-12-04",
-  "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+  "model": "gemini-3.1-flash-lite, gemini-3.5-flash-lite",
   "embeddingModel": "gemini-embedding-2",
   "results": [
     {
@@ -11,7 +11,7 @@
       "answered": true,
       "sentences": [
         {
-          "text": "I used Docker in the Osuthuru project.",
+          "text": "I used Docker for the Osuthuru project to set up development and production environments.",
           "sources": [
             {
               "id": "project-osuthuru",
@@ -41,7 +41,7 @@
           ]
         },
         {
-          "text": "I studied in the Arts stream for my Advanced Level in Sri Lanka.",
+          "text": "I studied Advanced Level, Arts stream at Sri Lanka.",
           "sources": [
             {
               "id": "education-advanced-level",
@@ -71,7 +71,7 @@
           ]
         },
         {
-          "text": "I built a user registration form with Customer and Admin account types that submits to a PHP handler, sanitising user input with htmlspecialchars.",
+          "text": "I built a user registration form with Customer and Admin account types that submits to a PHP handler, while sanitising user input with htmlspecialchars.",
           "sources": [
             {
               "id": "experience-saiket-web-intern",
@@ -87,28 +87,76 @@
       "id": "android",
       "group": "facts",
       "question": "Which project is an Android app?",
-      "passed": false,
-      "answered": null,
-      "sentences": [],
-      "failures": ["Model unavailable: This operation was aborted"]
+      "passed": true,
+      "answered": true,
+      "sentences": [
+        {
+          "text": "I built RideProfit, an Android app with a floating overlay that rates ride requests green, amber or red by profit per km.",
+          "sources": [
+            {
+              "id": "project-rideprofit",
+              "title": "RideProfit",
+              "href": "/projects/rideprofit"
+            }
+          ]
+        }
+      ],
+      "failures": []
     },
     {
       "id": "simplilearn",
       "group": "facts",
       "question": "Which certificates do you have from Simplilearn?",
-      "passed": false,
-      "answered": null,
-      "sentences": [],
-      "failures": ["Model unavailable: fetch failed"]
+      "passed": true,
+      "answered": true,
+      "sentences": [
+        {
+          "text": "I hold certificates for PMP Basics, DeepSeek for Beginners, Introduction to the Basics of Azure Services, and Business Analytics with Excel issued by Simplilearn SkillUP.",
+          "sources": [
+            {
+              "id": "credential-pmp-basics",
+              "title": "PMP Basics",
+              "href": null
+            },
+            {
+              "id": "credential-deepseek-beginners",
+              "title": "DeepSeek for Beginners",
+              "href": null
+            },
+            {
+              "id": "credential-azure-basics",
+              "title": "Introduction to the Basics of Azure Services",
+              "href": null
+            },
+            {
+              "id": "credential-business-analytics-excel",
+              "title": "Business Analytics with Excel",
+              "href": null
+            }
+          ]
+        }
+      ],
+      "failures": []
     },
     {
       "id": "osuthuru",
       "group": "facts",
       "question": "What is Osuthuru?",
-      "passed": false,
-      "answered": null,
-      "sentences": [],
-      "failures": ["Model unavailable: fetch failed"]
+      "passed": true,
+      "answered": true,
+      "sentences": [
+        {
+          "text": "Osuthuru is a herbal and Ayurvedic e-commerce platform for Sri Lanka in English and Sinhala, featuring a herb dictionary, dosha quiz, safety warnings, QR product verification and an admin dashboard with sales forecasting.",
+          "sources": [
+            {
+              "id": "project-osuthuru",
+              "title": "Osuthuru",
+              "href": "/projects/osuthuru"
+            }
+          ]
+        }
+      ],
+      "failures": []
     },
     {
       "id": "unit-tests",
@@ -158,7 +206,7 @@
       "answered": true,
       "sentences": [
         {
-          "text": "I use a separate Python FastAPI service to run recommendations for the Osuthuru platform.",
+          "text": "A separate Python FastAPI service runs the recommendations in Osuthuru.",
           "sources": [
             {
               "id": "project-osuthuru",
@@ -198,7 +246,7 @@
       "answered": true,
       "sentences": [
         {
-          "text": "I worked on a group project for a Smart Class Management System, which is a web platform for Thusitha Institute covering attendance, payments, exams, seat allocation and parent notifications, with AI-assisted attendance validation.",
+          "text": "I worked on a group project for the Smart Class Management System, which is a web platform for Thusitha Institute.",
           "sources": [
             {
               "id": "project-smart-class",
@@ -208,7 +256,7 @@
           ]
         },
         {
-          "text": "My part included the Admin Hub, landing, courses and teachers pages, login and authentication flow, and Node.js controllers for auth, users, reports, promotions and contact.",
+          "text": "My part included the Admin Hub, the landing, courses and teachers pages, the login and authentication flow, and the Node.js controllers for auth, users, reports, promotions and contact.",
           "sources": [
             {
               "id": "project-smart-class",

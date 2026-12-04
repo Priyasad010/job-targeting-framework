@@ -1,36 +1,37 @@
 @import "tailwindcss";
 
 /*
- * An engineering console for a proof-of-work portfolio. Dark by default, light on request.
- * Two accents with two jobs: azure is for things you can act on, amber is the highlighter
- * that marks work matching the chosen role. Green is only for the live status.
+ * Cobalt and leaf, taken from the portrait: a charcoal suit, a cobalt tie, a pale glass office and
+ * a green plant. Light is the first theme, dark is one click away. Two accents with two jobs:
+ * cobalt is for things you can act on, leaf green is the highlighter that marks work matching
+ * the chosen role. Teal is only for the live status.
  */
 :root {
   color-scheme: dark;
-  --base: #0b111a;
-  --panel: #111a26;
-  --line: #223044;
-  --ink: #e4eaf2;
-  --muted: #9aa9bc;
-  --signal: #62b0ff;
-  --mark: #ffc84a;
-  --mark-fg: #ffc84a;
-  --mark-ink: #1a1305;
-  --ok: #3ddc97;
+  --base: #0e1218;
+  --panel: #151b24;
+  --line: #26303d;
+  --ink: #eaf0f5;
+  --muted: #9aa8b8;
+  --signal: #6fa0ff;
+  --mark: #c8f25b;
+  --mark-fg: #c8f25b;
+  --mark-ink: #121a05;
+  --ok: #3fd6c0;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --base: #f3f6fa;
+  --base: #eef2f6;
   --panel: #ffffff;
-  --line: #d3dce8;
-  --ink: #0f1a2a;
-  --muted: #4b5c72;
-  --signal: #0b5bd3;
-  --mark: #ffd65c;
-  --mark-fg: #a15c00;
-  --mark-ink: #1a1305;
-  --ok: #0b7a4b;
+  --line: #cfd8e3;
+  --ink: #10151b;
+  --muted: #46556a;
+  --signal: #1d4fa8;
+  --mark: #d3f27a;
+  --mark-fg: #4d7a00;
+  --mark-ink: #10190a;
+  --ok: #0b7a63;
 }
 
 /* Paper is always light. */
@@ -43,11 +44,11 @@
     --line: #c9d2dd;
     --ink: #101828;
     --muted: #3d4b5f;
-    --signal: #0b4fb3;
-    --mark: #ffe58a;
-    --mark-fg: #8a4f00;
-    --mark-ink: #1a1305;
-    --ok: #0b7a4b;
+    --signal: #1a479a;
+    --mark: #e3f59a;
+    --mark-fg: #3f6800;
+    --mark-ink: #10190a;
+    --ok: #0b7a63;
   }
 }
 
@@ -118,6 +119,11 @@ body {
     padding: 0 0.3em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+  }
+
+  /* The portrait has a bright office behind it, so in dark mode it is toned down a little. */
+  :root:not([data-theme="light"]) .portrait {
+    filter: brightness(0.9) contrast(1.03);
   }
 
   /* Older name of .chip. */

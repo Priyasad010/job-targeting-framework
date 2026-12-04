@@ -56,8 +56,8 @@ export function RoleConsole({ path, role }: { path: string; role: Role | null })
 
       <p className="text-muted mt-4 max-w-[68ch] text-base">
         {role
-          ? `Showing work for ${role.label}. Matching work is marked in amber and listed first. Nothing is hidden.`
-          : "Choose a role and the matching work is marked in amber and listed first. Nothing is hidden."}
+          ? `Showing work for ${role.label}. Matching work is highlighted and listed first. Nothing is hidden.`
+          : "Choose a role and the matching work is highlighted and listed first. Nothing is hidden."}
       </p>
     </section>
   );

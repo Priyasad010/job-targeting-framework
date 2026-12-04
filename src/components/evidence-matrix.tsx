@@ -123,7 +123,7 @@ export function EvidenceMatrixTable({
         ))}
         <li className="flex items-center gap-2">
           <span aria-hidden="true" className="highlight">
-            Amber
+            Highlight
           </span>
           marks work that fits the chosen role, and a bar beside a skill that it shows
         </li>

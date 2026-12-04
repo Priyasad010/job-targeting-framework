@@ -32,6 +32,7 @@ function Items() {
         <Link
           key={item.href}
           href={item.keepRole ? withRole(item.href, role) : item.href}
+          prefetch
           aria-current={isActive(pathname, item.href) ? "page" : undefined}
           className={linkClass}
         >
@@ -51,7 +52,7 @@ export function MainNav() {
     >
       <Suspense
         fallback={ITEMS.map((item) => (
-          <Link key={item.href} href={item.href} className={linkClass}>
+          <Link key={item.href} href={item.href} prefetch className={linkClass}>
             {item.label}
           </Link>
         ))}

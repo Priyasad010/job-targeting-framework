@@ -22,8 +22,9 @@ Anthropic Claude API.
 
 ## UI rules
 
-- Colours come from the tokens in `src/app/globals.css` (dark default, light via
-  `data-theme`). Do not hard-code colours. Amber (`mark`) means "fits the chosen role".
+- Colours come from the tokens in `src/app/globals.css` (light default, dark via
+  `data-theme`). Do not hard-code colours. The leaf-green highlighter (`mark`) means "fits the
+  chosen role".
 - Never name a colour token `--color-base`: it clashes with Tailwind's `text-base` font size.
   The page background token is `canvas`.
 - Education and the profile photo come from the database (`Education`, `Profile.photoUrl`).
