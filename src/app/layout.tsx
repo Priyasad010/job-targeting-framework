@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import Link from "next/link";
 
 import { SiteHeader } from "@/components/site-header";
 import { siteUrl } from "@/lib/site";
@@ -68,6 +69,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             >
               Source on GitHub
             </a>
+            <Link href="/quality" className="text-link">
+              Quality checks
+            </Link>
             <a href="/api/health" className="text-link">
               Raw status
             </a>

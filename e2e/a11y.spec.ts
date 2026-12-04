@@ -12,6 +12,7 @@ const PAGES = [
   "/cv",
   "/demo",
   "/ask",
+  "/quality",
   "/projects/smart-class",
   "/projects/osuthuru",
   "/match",

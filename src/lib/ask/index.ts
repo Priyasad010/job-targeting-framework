@@ -15,7 +15,7 @@ import { AnswerOutputSchema } from "./schema";
 import { cacheGet, cacheSet, reserve } from "./store";
 
 /** The records nearest to the question, plus study and the profile, which are never embedded. */
-async function retrieve(question: string): Promise<AskRecord[]> {
+export async function retrieveForAsk(question: string): Promise<AskRecord[]> {
   const prisma = getPrisma();
   const [nearest, education, profile] = await Promise.all([
     retrieveEvidence(question),
@@ -42,7 +42,7 @@ export function askPortfolio(question: string, visitor: string) {
       cacheGet,
       cacheSet,
       reserve: (key) => reserve(key, askLimits()),
-      retrieve,
+      retrieve: retrieveForAsk,
       listKnownSkills,
       generate: (prompt) => generateJson(prompt, AnswerOutputSchema, 1500),
     },

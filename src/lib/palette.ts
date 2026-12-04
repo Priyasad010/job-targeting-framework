@@ -54,6 +54,12 @@ export function buildItems(input: {
       keywords: "chat answer records",
     },
     {
+      id: "page-quality",
+      label: "Quality checks",
+      href: "/quality",
+      keywords: "tests accuracy hallucination evaluation",
+    },
+    {
       id: "page-demo",
       label: "Matcher demo",
       href: "/demo",
