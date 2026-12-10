@@ -2,11 +2,37 @@
 
 [![CI](https://github.com/Priyasad010/job-targeting-framework/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Priyasad010/job-targeting-framework/actions/workflows/ci.yml)
 
-A developer portfolio that adapts to target roles and generates CVs and cover letters
-grounded in verified database records.
+**Live:** https://job-targeting-framework.vercel.app
 
-**Stack:** Next.js (App Router, TypeScript), Tailwind CSS, PostgreSQL with pgvector,
-Prisma ORM, Anthropic Claude API.
+A developer portfolio where every skill links to the project that proves it, and an Ask page whose
+answers must cite the records behind them and pass a code check before anyone sees them.
+
+```mermaid
+flowchart LR
+  V["Visitor"] --> W["Vercel: Next.js app (region sin1)"]
+  W -->|"records and nearest-record search"| DB[("Neon PostgreSQL + pgvector")]
+  W -->|"question + nearest records"| AI["Gemini API"]
+  AI -->|"draft sentences"| C{"Answer checker (validate.ts)"}
+  C -->|"only sentences backed by cited records"| W
+  GH["GitHub Actions CI"] -->|"test, build, publish image"| GHCR["GitHub Container Registry"]
+```
+
+## Highlights
+
+- Next.js (App Router), TypeScript, PostgreSQL with pgvector and Prisma. The database is the single
+  source of truth for every page.
+- Answer checker: every generated sentence must cite records, and the skills and numbers in it must
+  appear in them. Forged answers are tested, and the results are public on `/quality`.
+- Vitest unit tests and Playwright browser tests, with an axe accessibility scan in light and dark
+  themes. See [the test strategy](docs/qa/TEST_STRATEGY.md).
+- CI on every push and pull request: format, lint, types, Prisma validate, unit tests with coverage,
+  build, browser tests, Lighthouse and the Docker image.
+- Lighthouse CI with enforced accessibility, best-practices and SEO scores.
+- Multi-stage Docker image that runs as a non-root user with a health check. Hosted free on Vercel
+  and Neon.
+
+**Stack:** Next.js (App Router, TypeScript), Tailwind CSS, PostgreSQL with pgvector, Prisma ORM,
+Gemini or Claude for the AI parts (chosen in `src/lib/ai-config.ts`).
 
 ## Local setup
 
