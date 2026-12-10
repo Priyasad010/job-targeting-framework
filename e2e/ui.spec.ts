@@ -154,6 +154,7 @@ test("the palette data endpoint lists the projects", async ({ request }) => {
   expect(response.status()).toBe(200);
   const body = (await response.json()) as { projects: { slug: string }[] };
   expect(body.projects.map((project) => project.slug)).toEqual([
+    "job-targeting-framework",
     "osuthuru",
     "rideprofit",
     "smart-class",

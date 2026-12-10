@@ -1,6 +1,6 @@
 {
-  "generatedOn": "2026-12-04",
-  "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+  "generatedOn": "2026-12-10",
+  "model": "gemini-3.5-flash-lite",
   "embeddingModel": "gemini-embedding-2",
   "results": [
     {
@@ -11,8 +11,13 @@
       "answered": true,
       "sentences": [
         {
-          "text": "I used Docker for development and production in the Osuthuru project.",
+          "text": "I built the Job-Targeting Framework and Osuthuru using Docker.",
           "sources": [
+            {
+              "id": "project-job-targeting-framework",
+              "title": "Job-Targeting Framework",
+              "href": "/projects/job-targeting-framework"
+            },
             {
               "id": "project-osuthuru",
               "title": "Osuthuru",
@@ -31,7 +36,7 @@
       "answered": true,
       "sentences": [
         {
-          "text": "I studied for a BSc in Industrial Information Technology at Uva Wellassa University of Sri Lanka in the Faculty of Applied Sciences, Department of Computer Science and Informatics.",
+          "text": "I study at Uva Wellassa University of Sri Lanka for a BSc in Industrial Information Technology.",
           "sources": [
             {
               "id": "education-bsc-iit",
@@ -81,7 +86,7 @@
       "answered": true,
       "sentences": [
         {
-          "text": "I built RideProfit, an Android app with a floating overlay that rates ride requests.",
+          "text": "RideProfit is an Android app with a floating overlay that rates ride requests.",
           "sources": [
             {
               "id": "project-rideprofit",
@@ -101,7 +106,7 @@
       "answered": true,
       "sentences": [
         {
-          "text": "I hold certificates for PMP Basics, DeepSeek for Beginners, Introduction to the Basics of Azure Services, and Business Analytics with Excel issued by Simplilearn SkillUP and Microsoft Learning via Simplilearn SkillUP.",
+          "text": "I hold certificates for PMP Basics, DeepSeek for Beginners, Introduction to the Basics of Azure Services, and Business Analytics with Excel from Simplilearn SkillUP.",
           "sources": [
             {
               "id": "credential-pmp-basics",
@@ -136,17 +141,7 @@
       "answered": true,
       "sentences": [
         {
-          "text": "Osuthuru is an herbal and Ayurvedic e-commerce platform for Sri Lanka that supports English and Sinhala.",
-          "sources": [
-            {
-              "id": "project-osuthuru",
-              "title": "Osuthuru",
-              "href": "/projects/osuthuru"
-            }
-          ]
-        },
-        {
-          "text": "I built the platform using PHP, MySQL, Python, FastAPI, Docker, and GitHub Actions, incorporating features like a herb dictionary, dosha quiz, safety warnings, QR product verification, and an admin dashboard with sales forecasting.",
+          "text": "Osuthuru is a herbal and Ayurvedic e-commerce platform for Sri Lanka in English and Sinhala, featuring a herb dictionary, dosha quiz, safety warnings, QR product verification, and an admin dashboard with sales forecasting.",
           "sources": [
             {
               "id": "project-osuthuru",
@@ -206,7 +201,7 @@
       "answered": true,
       "sentences": [
         {
-          "text": "A separate Python FastAPI service runs the recommendations in Osuthuru.",
+          "text": "I used a separate Python FastAPI service for recommendations and sales forecasts in Osuthuru.",
           "sources": [
             {
               "id": "project-osuthuru",
@@ -239,6 +234,76 @@
       "failures": []
     },
     {
+      "id": "framework",
+      "group": "facts",
+      "question": "What is the Job-Targeting Framework?",
+      "passed": true,
+      "answered": true,
+      "sentences": [
+        {
+          "text": "I built the Job-Targeting Framework as a personal portfolio project where every skill links to the project that proves it, a role picker puts matching work first, and an Ask page answers questions only from these records.",
+          "sources": [
+            {
+              "id": "project-job-targeting-framework",
+              "title": "Job-Targeting Framework",
+              "href": "/projects/job-targeting-framework"
+            }
+          ]
+        },
+        {
+          "text": "Its architecture includes Next.js App Router on Vercel reading PostgreSQL with pgvector on Neon through Prisma, and it uses Gemini embeddings and GitHub Actions.",
+          "sources": [
+            {
+              "id": "project-job-targeting-framework",
+              "title": "Job-Targeting Framework",
+              "href": "/projects/job-targeting-framework"
+            }
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "framework-tests",
+      "group": "facts",
+      "question": "What testing tools does the Job-Targeting Framework use?",
+      "passed": true,
+      "answered": true,
+      "sentences": [
+        {
+          "text": "I used Vitest and Playwright in the Job-Targeting Framework.",
+          "sources": [
+            {
+              "id": "project-job-targeting-framework",
+              "title": "Job-Targeting Framework",
+              "href": "/projects/job-targeting-framework"
+            }
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "framework-ai",
+      "group": "facts",
+      "question": "Was the Job-Targeting Framework built with AI help?",
+      "passed": true,
+      "answered": true,
+      "sentences": [
+        {
+          "text": "I built the Job-Targeting Framework with Claude Code as an AI coding assistant.",
+          "sources": [
+            {
+              "id": "project-job-targeting-framework",
+              "title": "Job-Targeting Framework",
+              "href": "/projects/job-targeting-framework"
+            }
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
       "id": "smart-class",
       "group": "own-part",
       "question": "Tell me about the Smart Class Management System.",
@@ -246,7 +311,7 @@
       "answered": true,
       "sentences": [
         {
-          "text": "I worked on a group project for a web platform called the Smart Class Management System, where my part included the Admin Hub, landing, courses and teachers pages, login and authentication flow, and Node.js controllers.",
+          "text": "For the Smart Class Management System group project, I built the Admin Hub, the landing, courses and teachers pages, the login and authentication flow, and the Node.js controllers for auth, users, reports, promotions and contact.",
           "sources": [
             {
               "id": "project-smart-class",

@@ -15,6 +15,7 @@ const PAGES = [
   "/quality",
   "/projects/smart-class",
   "/projects/osuthuru",
+  "/projects/job-targeting-framework",
   "/match",
 ];
 

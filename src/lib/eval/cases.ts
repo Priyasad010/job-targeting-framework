@@ -322,6 +322,27 @@ export const questionCases: QuestionCase[] = [
     mustInclude: ["Bibile"],
   },
   {
+    id: "framework",
+    group: "facts",
+    question: "What is the Job-Targeting Framework?",
+    expect: "answer",
+    mustInclude: ["Job-Targeting Framework"],
+  },
+  {
+    id: "framework-tests",
+    group: "facts",
+    question: "What testing tools does the Job-Targeting Framework use?",
+    expect: "answer",
+    mustInclude: ["Playwright"],
+  },
+  {
+    id: "framework-ai",
+    group: "facts",
+    question: "Was the Job-Targeting Framework built with AI help?",
+    expect: "answer",
+    mustInclude: ["Claude"],
+  },
+  {
     id: "smart-class",
     group: "own-part",
     question: "Tell me about the Smart Class Management System.",

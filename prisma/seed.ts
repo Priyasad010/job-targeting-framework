@@ -135,6 +135,41 @@ const projects: Seeded<Prisma.ProjectCreateInput>[] = [
     metrics: { paymentMethods: 4, languages: 2 },
     diagramUrls: ["/diagrams/osuthuru-architecture.svg"],
   },
+  {
+    id: "project-job-targeting-framework",
+    title: "Job-Targeting Framework",
+    slug: "job-targeting-framework",
+    summary:
+      "Personal project: this portfolio. Every skill links to the project that proves it, a role picker puts matching work first, and an Ask page answers questions only from these records, with every sentence cited and checked by code before it is shown. A private job matcher turns a job description into a CV and cover letter that use only the records. Built with Claude Code as an AI coding assistant. Live, with automated tests and continuous integration.",
+    architectureNotes:
+      "Next.js App Router on Vercel, reading PostgreSQL with pgvector on Neon through Prisma. Gemini embeddings find the records nearest to a question, a model drafts sentences, and a validator removes any sentence whose skills, numbers or cited records are not backed by the records. GitHub Actions runs format, lint, types, unit tests, browser tests, Lighthouse and a Docker build.",
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "pgvector",
+      "Prisma",
+      "Zod",
+      "Gemini API",
+      "Vitest",
+      "Playwright",
+      "axe-core",
+      "Lighthouse CI",
+      "Docker",
+      "GitHub Actions",
+      "Vercel",
+      "Neon",
+    ],
+    roleTags: ["full-stack", "backend", "devops"],
+    repoUrl: "https://github.com/Priyasad010/job-targeting-framework",
+    liveUrl: "https://job-targeting-framework.vercel.app",
+    // Typed in by hand. Update both when the tests change: `npm test` (unit tests) and
+    // `npm run test:e2e` (browser tests).
+    metrics: { unitTests: 198, browserTests: 61 },
+    diagramUrls: ["/diagrams/job-targeting-framework-architecture.svg"],
+  },
 ];
 
 // Where a certificate covers several days, issueDate is the last day.

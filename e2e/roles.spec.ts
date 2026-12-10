@@ -15,6 +15,7 @@ const roleLink = (page: Page, name: string) =>
 test("home page without a role lists every project", async ({ page }) => {
   await page.goto("/");
   await expect(projectTitles(page, "Projects")).toHaveText([
+    "Job-Targeting Framework",
     "Osuthuru",
     "RideProfit",
     "Smart Class Management System",
@@ -26,17 +27,20 @@ test("a role moves matching projects to the top", async ({ page }) => {
   await page.goto("/?role=devops");
   await expect(page.getByText(/Showing work for Cloud and DevOps/)).toBeVisible();
   await expect(roleLink(page, "devops")).toHaveAttribute("aria-current", "true");
-  await expect(projectTitles(page, "Cloud and DevOps projects")).toHaveText(["Osuthuru"]);
+  await expect(projectTitles(page, "Cloud and DevOps projects")).toHaveText([
+    "Job-Targeting Framework",
+    "Osuthuru",
+  ]);
   await expect(projectTitles(page, "Other work")).toHaveText([
     "RideProfit",
     "Smart Class Management System",
   ]);
-  await expect(page.getByText("Fits Cloud and DevOps")).toBeVisible();
+  await expect(page.getByText("Fits Cloud and DevOps")).toHaveCount(2);
 });
 
 test("an unknown role shows the default view", async ({ page }) => {
   await page.goto("/?role=astronaut");
-  await expect(projectTitles(page, "Projects")).toHaveCount(3);
+  await expect(projectTitles(page, "Projects")).toHaveCount(4);
   await expect(page.getByText(/Showing work for/)).toHaveCount(0);
   await expect(roleLink(page, "any")).toHaveAttribute("aria-current", "true");
 });
@@ -67,13 +71,14 @@ test("the evidence matrix puts role-matching work first and says what proves eac
   await page.goto("/skills?role=devops");
   const table = page.getByRole("table");
 
-  // Osuthuru is the devops project, so it is the first project column and is marked.
+  // The devops projects come first (Job-Targeting Framework, then Osuthuru); the first is marked.
   const first = table.getByRole("columnheader").nth(1);
-  await expect(first).toContainText("Osuthuru");
+  await expect(first).toContainText("Job-Targeting Framework");
   await expect(first.locator(".highlight")).toHaveCount(1);
 
   const docker = page.getByRole("row", { name: /^Docker/ });
-  await expect(docker).toContainText("built in a project, Osuthuru");
+  await expect(docker).toContainText("built in a project");
+  await expect(docker).toContainText("Osuthuru");
 
   // The internship names PHP in its own text, so it counts as work that used PHP.
   await expect(page.getByRole("row", { name: /^PHP PHP:/ })).toContainText(
@@ -95,6 +100,21 @@ test("a project page shows its diagrams and the writer's own part of group work"
   await expect(page.getByRole("heading", { name: "My part" })).toBeVisible();
 
   await page.goto("/projects/osuthuru");
+  await expect(page.getByRole("heading", { name: "My part" })).toHaveCount(0);
+});
+
+test("the Job-Targeting Framework page shows its diagram and links", async ({ page }) => {
+  await page.goto("/projects/job-targeting-framework");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Job-Targeting Framework",
+  );
+  const diagram = page.getByRole("img", { name: /architecture diagram/ });
+  await expect(diagram).toHaveCount(1);
+  await diagram.scrollIntoViewIfNeeded();
+  await expect(diagram).not.toHaveJSProperty("naturalWidth", 0);
+  await expect(page.getByRole("link", { name: /Source code/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Live site/ })).toBeVisible();
+  await expect(page.getByText("Group project", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "My part" })).toHaveCount(0);
 });
 
