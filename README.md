@@ -24,7 +24,8 @@ flowchart LR
 - Answer checker: every generated sentence must cite records, and the skills and numbers in it must
   appear in them. Forged answers are tested, and the results are public on `/quality`.
 - Vitest unit tests and Playwright browser tests, with an axe accessibility scan in light and dark
-  themes. See [the test strategy](docs/qa/TEST_STRATEGY.md).
+  themes. Unit-test line coverage of `src/lib` is 67.65% (479 of 708 lines, measured by CI on
+  `main`). See [the test strategy](docs/qa/TEST_STRATEGY.md).
 - CI on every push and pull request: format, lint, types, Prisma validate, unit tests with coverage,
   build, browser tests, Lighthouse and the Docker image.
 - Lighthouse CI with enforced accessibility, best-practices and SEO scores.
