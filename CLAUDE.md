@@ -123,6 +123,7 @@ npm run lint
 npm run format:check
 npx prisma validate
 npm test
+npm run test:coverage   # unit tests with coverage (CI runs this instead of npm test)
 npm run build
 npm run test:e2e   # after a build, with the database running and seeded
 npx lhci autorun   # after a build; Lighthouse scores (also runs in CI)
